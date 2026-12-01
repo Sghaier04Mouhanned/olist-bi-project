@@ -5,7 +5,13 @@ University BI project: star schema in SQL Server, ETL with SSIS, Power BI dashbo
 Dataset: Olist Brazilian E-Commerce (Kaggle), Sept 2016 - Oct 2018.
 
 ## Team
-- (add names)
+- Mouhanned Sghaier
+- Tasnim Skhiri
+- Moemen Azzi
+- Haythem
+
+## Supervisor
+- 
 
 ## Structure
 | Folder | Content |
