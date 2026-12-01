@@ -1,0 +1,18 @@
+﻿# Data: raw CSVs (135 MB) are not committed; see data_raw/README.md
+data_raw/*.csv
+# Database backups
+*.bak
+*.mdf
+*.ldf
+# Visual Studio / SSIS
+.vs/
+bin/
+obj/
+*.user
+# Power BI temp
+*.pbix.tmp
+.pbi/
+# OS / editor
+Thumbs.db
+.DS_Store
+~$*
