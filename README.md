@@ -8,10 +8,10 @@ Dataset: Olist Brazilian E-Commerce (Kaggle), Sept 2016 - Oct 2018.
 - Mouhanned Sghaier
 - Tasnim Skhiri
 - Moemen Azzi
-- Haythem
+- Haythem Ftirich
 
 ## Supervisor
-- 
+- Dr. Sabrine Benzarti
 
 ## Structure
 | Folder | Content |
