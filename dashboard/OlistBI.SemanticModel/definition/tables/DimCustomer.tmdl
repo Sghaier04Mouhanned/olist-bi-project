@@ -1,0 +1,43 @@
+/// One row per customer_id (Olist creates one per order)
+table DimCustomer
+	lineageTag: 7e070465-0454-5cc6-9926-354ae0e6836d
+
+	/// Surrogate key (IDENTITY)
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6097cd0b-0d33-50b4-8766-d7f4ca4a0c72
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Business key: the customer of one order
+	column CustomerID
+		dataType: string
+		lineageTag: de460f07-ca5e-5fe1-a135-4afef0e0cf7a
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The real person behind several customer_id
+	column CustomerUniqueID
+		dataType: string
+		lineageTag: bb6d3613-e559-5394-ba7d-b69173013416
+		summarizeBy: none
+		sourceColumn: CustomerUniqueID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(server, database),
+				    Data = Source{[Schema="dw", Item="DimCustomer"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

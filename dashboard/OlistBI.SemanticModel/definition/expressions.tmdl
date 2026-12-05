@@ -1,0 +1,11 @@
+/// SQL Server instance that hosts OlistDW (change it in Transform data > Edit parameters)
+expression server = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 46be1ca9-78d4-5b7f-974e-3af7ca758f2f
+
+	annotation PBI_ResultType = Text
+
+/// Warehouse database built in Phase 2
+expression database = "OlistDW" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cb0a0de7-cd71-5def-bc24-bd548c4ed4e4
+
+	annotation PBI_ResultType = Text

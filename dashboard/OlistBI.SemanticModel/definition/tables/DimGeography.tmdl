@@ -1,0 +1,114 @@
+/// One row per place (zip prefix + city + state) where a customer or a seller is located
+table DimGeography
+	lineageTag: d85e46d0-cc6b-52cb-b1c4-c334e1c95bc0
+
+	/// Surrogate key (IDENTITY)
+	column GeographyKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ef069bad-c02e-539e-8e25-beb3ba7c23a5
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// First 5 digits of the zip code
+	column ZipCodePrefix
+		dataType: string
+		lineageTag: aec3d479-f423-54da-92fa-9a6358da5bf6
+		summarizeBy: none
+		sourceColumn: ZipCodePrefix
+		dataCategory: PostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	/// City
+	column City
+		dataType: string
+		lineageTag: 73ab2778-0aa2-5d28-8bca-24cdb729e0a4
+		summarizeBy: none
+		sourceColumn: City
+		dataCategory: City
+
+		annotation SummarizationSetBy = Automatic
+
+	/// State code (SP, RJ, ...)
+	column StateCode
+		dataType: string
+		lineageTag: 25d6caef-fd19-51ad-a8cb-394cb391f9b6
+		summarizeBy: none
+		sourceColumn: StateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	/// State name
+	column StateName
+		dataType: string
+		lineageTag: 6ab8a0b9-84c7-55cb-955f-9670b28c1362
+		summarizeBy: none
+		sourceColumn: StateName
+		dataCategory: StateOrProvince
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Macro-region: North, Northeast, Central-West, Southeast, South
+	column Region
+		dataType: string
+		lineageTag: 87d79077-21fc-57b9-a88f-7130b9f9ce13
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Latitude of the zip prefix
+	column Latitude
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 8b9bb37a-d473-53bc-9d6c-e7a367c07874
+		summarizeBy: none
+		sourceColumn: Latitude
+		dataCategory: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Longitude of the zip prefix
+	column Longitude
+		dataType: double
+		formatString: 0.000000
+		lineageTag: a0f42d1f-3511-5c47-8b91-9293375282d7
+		summarizeBy: none
+		sourceColumn: Longitude
+		dataCategory: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Geography
+		lineageTag: c3a0325e-b694-502b-b167-8e48f036498d
+
+		level Region
+			lineageTag: 9e9575e1-753b-5329-be77-580686d7a7a5
+			column: Region
+
+		level StateName
+			lineageTag: 7606d67d-79e5-5130-bbe6-953c38ea3189
+			column: StateName
+
+		level City
+			lineageTag: dcec7067-5efc-54ba-9406-70cb13eb5090
+			column: City
+
+		level ZipCodePrefix
+			lineageTag: f1d4cc53-8fd6-5db6-ac4a-22d72f0018cc
+			column: ZipCodePrefix
+
+	partition DimGeography = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(server, database),
+				    Data = Source{[Schema="dw", Item="DimGeography"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

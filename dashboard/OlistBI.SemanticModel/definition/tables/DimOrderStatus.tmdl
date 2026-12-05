@@ -1,0 +1,81 @@
+/// One row per order status
+table DimOrderStatus
+	lineageTag: de555a19-a6a0-586b-932f-3744b70fe373
+
+	/// Surrogate key (IDENTITY)
+	column OrderStatusKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 098e97e9-0b49-5641-b267-e3af263b8c2c
+		summarizeBy: none
+		sourceColumn: OrderStatusKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Status as in the source
+	column StatusCode
+		dataType: string
+		lineageTag: b96a5119-cc1a-51be-88d2-49a131e6673e
+		summarizeBy: none
+		sourceColumn: StatusCode
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Display label
+	column StatusLabel
+		dataType: string
+		lineageTag: 2fd570ba-9d02-589b-a3ba-77f9616fc49d
+		summarizeBy: none
+		sourceColumn: StatusLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Completed / In progress / Failed
+	column StatusGroup
+		dataType: string
+		lineageTag: 61899fc1-b27a-55f5-be12-3330ba927fd1
+		summarizeBy: none
+		sourceColumn: StatusGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 if delivered
+	column IsDelivered
+		dataType: boolean
+		lineageTag: 071f1901-2e40-5204-a222-5d7b44628cbb
+		summarizeBy: none
+		sourceColumn: IsDelivered
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 if canceled or unavailable
+	column IsFailed
+		dataType: boolean
+		lineageTag: 2b3cd870-e83a-5cfe-b78a-4b939f7d9d47
+		summarizeBy: none
+		sourceColumn: IsFailed
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Status
+		lineageTag: 9f7f823e-814f-5884-9554-210456b0a9fb
+
+		level StatusGroup
+			lineageTag: c1b959d0-71f8-51e3-b731-afbddf922d09
+			column: StatusGroup
+
+		level StatusLabel
+			lineageTag: daae9851-07d1-5771-ac36-aeae6bfbd7e4
+			column: StatusLabel
+
+	partition DimOrderStatus = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(server, database),
+				    Data = Source{[Schema="dw", Item="DimOrderStatus"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

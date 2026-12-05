@@ -1,0 +1,17 @@
+{
+ "note": "Values the dashboard must show with no slicer selected (computed from the raw CSV files by preview_data.py)",
+ "kpis": {
+  "Total Revenue": 13221498.11,
+  "Number of Orders": 99441,
+  "Average Order Value": 137.04,
+  "Revenue Achievement Rate": 219.21,
+  "On-Time Delivery Rate": 93.23,
+  "Average Delivery Time": 12.5,
+  "Average Review Score": 4.09,
+  "Freight Ratio": 16.63,
+  "Order Cancellation Rate": 1.24,
+  "Repeat Customer Rate": 3.12,
+  "Revenue Growth YoY": 141.13,
+  "Seller Concentration": 67.11
+ }
+}

@@ -1,0 +1,47 @@
+relationship 69643edf-363d-5ac5-bfb9-8e648eebaba0
+	fromColumn: FactOrderItems.PurchaseDateKey
+	toColumn: DimDate.DateKey
+
+relationship 0473b06a-aebc-5be7-af93-9b47156a5f60
+	isActive: false
+	fromColumn: FactOrderItems.ApprovedDateKey
+	toColumn: DimDate.DateKey
+
+relationship 82cee1d2-ed77-50f8-8275-82d5a537df50
+	isActive: false
+	fromColumn: FactOrderItems.DeliveredDateKey
+	toColumn: DimDate.DateKey
+
+relationship b4382627-92a5-523f-81e7-331d9d8c914c
+	isActive: false
+	fromColumn: FactOrderItems.EstimatedDateKey
+	toColumn: DimDate.DateKey
+
+relationship 7f5f95d7-e888-575c-b4e7-62445aa7f2d5
+	fromColumn: FactOrderItems.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship 927c40a4-f840-5d02-bec4-389deca2f9e3
+	fromColumn: FactOrderItems.CustomerGeographyKey
+	toColumn: DimGeography.GeographyKey
+
+relationship 5afd8bc8-5e2f-5644-bdbc-ac5bee37e4c4
+	fromColumn: FactOrderItems.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship 13ae8406-dc61-539d-93d6-26c30fe63e6e
+	fromColumn: FactOrderItems.SellerKey
+	toColumn: DimSeller.SellerKey
+
+relationship eda64a09-2f17-5d38-a7fe-a5344fd25576
+	isActive: false
+	fromColumn: FactOrderItems.SellerGeographyKey
+	toColumn: DimGeography.GeographyKey
+
+relationship 9263df66-f221-5028-ad4f-75c89d5637ee
+	fromColumn: FactOrderItems.OrderStatusKey
+	toColumn: DimOrderStatus.OrderStatusKey
+
+relationship 1bd91871-c99b-5219-8123-e40fc1a81b24
+	fromColumn: FactOrderItems.PaymentTypeKey
+	toColumn: DimPaymentType.PaymentTypeKey

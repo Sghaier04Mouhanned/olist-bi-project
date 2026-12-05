@@ -1,0 +1,205 @@
+/// One row per calendar day, 2016-01-01 to 2018-12-31
+table DimDate
+	lineageTag: f692dc90-c52a-5ace-aa86-8ce0d1f3c1ca
+	dataCategory: Time
+
+	/// Surrogate (smart) key yyyymmdd
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 31044508-d158-5c30-be06-cb3fae52ae7e
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calendar date (time = 00:00)
+	column FullDate
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 169ecf2f-76a5-5db6-86ef-990a74875e4d
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Calendar year
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8266ffaf-174c-5e40-8469-1e8b968be993
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Quarter 1-4
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 0202d2c8-d787-50f3-b65b-c5d8c0d63c9d
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Q1 .. Q4
+	column QuarterName
+		dataType: string
+		lineageTag: 1deecaa1-8173-5933-81ef-8226c063acce
+		summarizeBy: none
+		sourceColumn: QuarterName
+		sortByColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Month 1-12
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 238223be-e8cb-51ec-aabd-e0a671b60440
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	/// January .. December
+	column MonthName
+		dataType: string
+		lineageTag: 3d489f8f-087d-5636-8ead-648f6f40c432
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Jan .. Dec
+	column MonthShort
+		dataType: string
+		lineageTag: 66f94dc1-1391-5b4c-9bbf-ef291fba157b
+		summarizeBy: none
+		sourceColumn: MonthShort
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 2017-03
+	column YearMonth
+		dataType: string
+		lineageTag: 2186056b-10a7-5812-ad5c-e9b50e2ff8bc
+		summarizeBy: none
+		sourceColumn: YearMonth
+		sortByColumn: YearMonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 201703 (sort key of YearMonth)
+	column YearMonthNum
+		dataType: int64
+		formatString: 0
+		lineageTag: 120d052f-b9f7-56e7-8a27-eedd25f71332
+		summarizeBy: none
+		sourceColumn: YearMonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Day of month
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: a094cc44-b20a-54a1-b92d-b1aa59143700
+		summarizeBy: none
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 = Monday .. 7 = Sunday
+	column DayOfWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: e0325636-d53a-5304-ab63-c4306e74fa27
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Monday .. Sunday
+	column DayName
+		dataType: string
+		lineageTag: acceb901-9a41-5bc1-b59c-257a26349895
+		summarizeBy: none
+		sourceColumn: DayName
+		sortByColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	/// ISO week number
+	column WeekOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 0279387c-383d-55c7-a0bf-0096e378720f
+		summarizeBy: none
+		sourceColumn: WeekOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 on Saturday and Sunday
+	column IsWeekend
+		dataType: boolean
+		lineageTag: c9b21c1e-0816-55ca-ae75-2f2c605be8c8
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 on Black Friday (Friday between 23 and 29 November)
+	column IsBlackFriday
+		dataType: boolean
+		lineageTag: ba15abfa-a328-53a5-8dd7-4fd864062a34
+		summarizeBy: none
+		sourceColumn: IsBlackFriday
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 from January to August
+	column IsJanToAug
+		dataType: boolean
+		lineageTag: 9fa33d25-0682-5c2d-ad58-3d9b80fe6abb
+		summarizeBy: none
+		sourceColumn: IsJanToAug
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Calendar
+		lineageTag: d69aed9f-79ee-5134-91ff-24deb04e57a5
+
+		level Year
+			lineageTag: e9ffe940-647e-513f-8058-f786b05da1d9
+			column: Year
+
+		level QuarterName
+			lineageTag: 97c951f4-b6fe-5b09-973f-25156ed52015
+			column: QuarterName
+
+		level MonthName
+			lineageTag: 3bcee360-9d34-510a-8137-dea94a7f24dd
+			column: MonthName
+
+		level Day
+			lineageTag: 94f79b06-d1c7-5b94-9b9c-5ad8ac737679
+			column: Day
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(server, database),
+				    Data = Source{[Schema="dw", Item="DimDate"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

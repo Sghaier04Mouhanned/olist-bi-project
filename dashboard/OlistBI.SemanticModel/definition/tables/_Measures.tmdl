@@ -1,0 +1,529 @@
+/// All the measures of the report (KPIs of Phase 1 and supporting measures)
+table _Measures
+	lineageTag: fa608ed9-8ed7-5540-8e30-080bcd4d51d1
+
+	/// KPI 1. Value of the items of delivered orders, freight excluded (Phase 1 definition of revenue).
+	measure 'Total Revenue' = ```
+			CALCULATE ( SUM ( FactOrderItems[Price] ), DimOrderStatus[IsDelivered] = TRUE () )
+			```
+		formatString: \R\$ #,0
+		displayFolder: 1. Sales
+		lineageTag: 7175f5cd-61c4-5c17-8f91-3c4ee12b70a7
+
+	/// KPI 2. Orders placed, all statuses. The fact grain is the order item, so orders are counted distinctly.
+	measure 'Number of Orders' = ```
+			DISTINCTCOUNT ( FactOrderItems[OrderID] )
+			```
+		formatString: #,0
+		displayFolder: 1. Sales
+		lineageTag: 1f135356-f598-5950-a4fa-c0c06ad835e7
+
+	/// Orders with status delivered. Denominator of the average order value.
+	measure 'Delivered Orders' = ```
+			CALCULATE ( DISTINCTCOUNT ( FactOrderItems[OrderID] ), DimOrderStatus[IsDelivered] = TRUE () )
+			```
+		formatString: #,0
+		displayFolder: 1. Sales
+		lineageTag: d6b10901-f63b-59a6-8cdc-09eabef84488
+
+	/// KPI 3. Revenue per delivered order. Ratio with DIVIDE (no error when there is no order).
+	measure 'Average Order Value' = ```
+			DIVIDE ( [Total Revenue], [Delivered Orders] )
+			```
+		formatString: \R\$ #,0.00
+		displayFolder: 1. Sales
+		lineageTag: d7c9d025-9c55-58c8-8a7c-a3fbf79c33dd
+
+	/// Freight charged on delivered orders.
+	measure 'Total Freight' = ```
+			CALCULATE ( SUM ( FactOrderItems[FreightValue] ), DimOrderStatus[IsDelivered] = TRUE () )
+			```
+		formatString: \R\$ #,0
+		displayFolder: 1. Sales
+		lineageTag: 2e0ca053-51fe-5431-a2f1-3c63de60ddb4
+
+	/// KPI 8. Freight as a share of the item value: how heavy shipping is in what the customer pays.
+	measure 'Freight Ratio' = ```
+			DIVIDE ( [Total Freight], [Total Revenue] )
+			```
+		formatString: 0.0%
+		displayFolder: 1. Sales
+		lineageTag: 3814def8-d4d3-53d1-ac75-4f8816932c89
+
+	/// Real customers (CustomerUniqueID: Olist gives a new customer_id to every order) who ordered in the current filter context.
+	measure Customers = ```
+			CALCULATE ( DISTINCTCOUNT ( DimCustomer[CustomerUniqueID] ), FactOrderItems )
+			```
+		formatString: #,0
+		displayFolder: 1. Sales
+		lineageTag: dd796e4f-b83a-54d3-9991-2696c8fa0be1
+
+	/// KPI 10. Share of real customers with two orders or more in the selected period.
+	measure 'Repeat Customer Rate' = ```
+			DIVIDE (
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( DimCustomer[CustomerUniqueID] ),
+			            CALCULATE ( DISTINCTCOUNT ( FactOrderItems[OrderID] ) ) >= 2
+			        )
+			    ),
+			    [Customers]
+			)
+			```
+		formatString: 0.0%
+		displayFolder: 1. Sales
+		lineageTag: f39aa9c7-b79b-503b-a305-a2f99cfbce50
+
+	/// KPI 12. Revenue share of the top 10% of sellers (sellers with revenue). High = dependence on a few sellers.
+	measure 'Seller Concentration' = ```
+			DIVIDE (
+			    CALCULATE (
+			        [Total Revenue],
+			        TOPN (
+			            ROUND ( COUNTROWS ( FILTER ( VALUES ( DimSeller[SellerKey] ), [Total Revenue] > 0 ) ) * 0.1, 0 ),
+			            VALUES ( DimSeller[SellerKey] ),
+			            [Total Revenue]
+			        )
+			    ),
+			    [Total Revenue]
+			)
+			```
+		formatString: 0.0%
+		displayFolder: 1. Sales
+		lineageTag: 57d09a95-b34b-55fc-9b4e-b0ad238ae9bc
+
+	/// Revenue placed where the seller is. Activates the inactive SellerGeographyKey relationship (the active one is the customer's place).
+	measure 'Revenue by Seller Region' = ```
+			CALCULATE (
+			    [Total Revenue],
+			    USERELATIONSHIP ( FactOrderItems[SellerGeographyKey], DimGeography[GeographyKey] )
+			)
+			```
+		formatString: \R\$ #,0
+		displayFolder: 1. Sales
+		lineageTag: 35bb51ac-30a5-5d6a-b3e3-362d023e723f
+
+	/// Amount paid by customers (items + freight, all statuses), allocated to the items by the ETL.
+	measure 'Total Payments' = ```
+			SUM ( FactOrderItems[AllocatedPayment] )
+			```
+		formatString: \R\$ #,0
+		displayFolder: 1. Sales
+		lineageTag: 914305fb-f8ce-5d9a-8471-d5ed7ce26389
+
+	/// Average number of payment installments per order.
+	measure 'Average Installments' = ```
+			AVERAGEX ( VALUES ( FactOrderItems[OrderID] ), CALCULATE ( MAX ( FactOrderItems[Installments] ) ) )
+			```
+		formatString: 0.00
+		displayFolder: 1. Sales
+		lineageTag: 7b756ab3-3521-5a05-9487-5fbeff1b9536
+
+	/// Helper: purchase date of the last delivered order in the warehouse (29 Aug 2018). Turns the yyyymmdd key back into a date.
+	measure 'Last Delivered Date' = ```
+			VAR LastKey =
+			    CALCULATE ( MAX ( FactOrderItems[PurchaseDateKey] ), REMOVEFILTERS (), DimOrderStatus[IsDelivered] = TRUE () )
+			RETURN
+			    DATE ( INT ( LastKey / 10000 ), MOD ( INT ( LastKey / 100 ), 100 ), MOD ( LastKey, 100 ) )
+			```
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: 2. Time intelligence
+		lineageTag: 84a5dbef-72ff-554c-8349-44dfd2fe4a37
+
+	/// Helper: year of the last delivered order (2018). Used when no period is selected.
+	measure 'Latest Data Year' = ```
+			YEAR ( [Last Delivered Date] )
+			```
+		formatString: 0
+		isHidden
+		displayFolder: 2. Time intelligence
+		lineageTag: 17eb2eca-986b-5bea-82de-cc2d96dff660
+
+	/// Time intelligence. Revenue of the same period one year earlier (SAMEPERIODLASTYEAR on the marked date table). The data stops in Aug 2018, so the previous year is cut at the same month: 2018 is compared with Jan-Aug 2017, not with all of 2017.
+	measure 'Revenue PY' = ```
+			VAR Cutoff = EOMONTH ( [Last Delivered Date], 0 )
+			RETURN
+			    CALCULATE (
+			        [Total Revenue],
+			        SAMEPERIODLASTYEAR ( DimDate[FullDate] ),
+			        DimDate[FullDate] <= EDATE ( Cutoff, -12 )
+			    )
+			```
+		formatString: \R\$ #,0
+		displayFolder: 2. Time intelligence
+		lineageTag: 48304c70-84f1-5166-831a-e2bdab61ad6b
+
+	/// Phase 1 revenue target: previous year + 10%.
+	measure 'Revenue Target' = ```
+			[Revenue PY] * 1.10
+			```
+		formatString: \R\$ #,0
+		displayFolder: 2. Time intelligence
+		lineageTag: 3bff67d5-2d4c-5cce-b643-bf583e3649d2
+
+	/// Helper: growth of the filtered period versus the same period last year.
+	measure 'YoY Growth (period)' = ```
+			DIVIDE ( [Total Revenue] - [Revenue PY], [Revenue PY] )
+			```
+		formatString: 0.0%
+		isHidden
+		displayFolder: 2. Time intelligence
+		lineageTag: 418dd1f0-2cca-56da-9dc3-d93631923d20
+
+	/// KPI 11. Time intelligence. Revenue growth versus the same period of the previous year. With a year, month or chart axis it uses that period; with no date filter it shows the latest year (Jan-Aug 2018 vs Jan-Aug 2017), so the card is never a meaningless all-years figure.
+	measure 'Revenue Growth YoY' = ```
+			VAR LatestYear = [Latest Data Year]
+			RETURN
+			    IF (
+			        ISCROSSFILTERED ( DimDate ),
+			        [YoY Growth (period)],
+			        CALCULATE ( [YoY Growth (period)], DimDate[Year] = LatestYear )
+			    )
+			```
+		formatString: 0.0%
+		displayFolder: 2. Time intelligence
+		lineageTag: 98a72272-7e7b-5cbb-83ed-42be058d4bc9
+
+	/// Helper: revenue of the filtered period divided by its target.
+	measure 'Achievement (period)' = ```
+			DIVIDE ( [Total Revenue], [Revenue Target] )
+			```
+		formatString: 0.0%
+		isHidden
+		displayFolder: 2. Time intelligence
+		lineageTag: e93768de-57c0-5017-9257-11e956207cc9
+
+	/// KPI 4. Actual revenue divided by the target (previous year + 10%). 100% or more = target reached. Same period logic as Revenue Growth YoY.
+	measure 'Revenue Achievement Rate' = ```
+			VAR LatestYear = [Latest Data Year]
+			RETURN
+			    IF (
+			        ISCROSSFILTERED ( DimDate ),
+			        [Achievement (period)],
+			        CALCULATE ( [Achievement (period)], DimDate[Year] = LatestYear )
+			    )
+			```
+		formatString: 0.0%
+		displayFolder: 2. Time intelligence
+		lineageTag: 9e48360b-6ad1-5b00-8dee-0250aab387bb
+
+	/// Time intelligence. Revenue from 1 January to the end of the period on the axis (cumulative line).
+	measure 'Revenue YTD' = ```
+			TOTALYTD ( [Total Revenue], DimDate[FullDate] )
+			```
+		formatString: \R\$ #,0
+		displayFolder: 2. Time intelligence
+		lineageTag: 03d304b6-4221-5f3f-a599-9234bd3b2782
+
+	/// Time intelligence. Revenue change versus the previous month.
+	measure 'Revenue MoM %' = ```
+			VAR PrevMonth = CALCULATE ( [Total Revenue], DATEADD ( DimDate[FullDate], -1, MONTH ) )
+			RETURN
+			    DIVIDE ( [Total Revenue] - PrevMonth, PrevMonth )
+			```
+		formatString: 0.0%
+		displayFolder: 2. Time intelligence
+		lineageTag: 4154d4fc-7655-5a27-8a3f-dcb97dbea330
+
+	/// KPI 5. Delivered orders that arrived on or before the estimated date, among delivered orders.
+	measure 'On-Time Delivery Rate' = ```
+			DIVIDE (
+			    CALCULATE ( DISTINCTCOUNT ( FactOrderItems[OrderID] ), FactOrderItems[IsOnTime] = TRUE () ),
+			    CALCULATE ( DISTINCTCOUNT ( FactOrderItems[OrderID] ), NOT ISBLANK ( FactOrderItems[IsOnTime] ) )
+			)
+			```
+		formatString: 0.0%
+		displayFolder: 3. Delivery
+		lineageTag: 3f7f0f02-1c16-50ff-98d0-3363e04a1bfe
+
+	/// KPI 6. Days from purchase to delivery, averaged per order (not per item, so big orders do not weigh more).
+	measure 'Average Delivery Time' = ```
+			AVERAGEX ( VALUES ( FactOrderItems[OrderID] ), CALCULATE ( MAX ( FactOrderItems[DeliveryDays] ) ) )
+			```
+		formatString: 0.0
+		displayFolder: 3. Delivery
+		lineageTag: ea6a81a2-93e9-5656-8f56-9bba77e15a7e
+
+	/// Hours from purchase to payment approval, per order.
+	measure 'Average Approval Hours' = ```
+			AVERAGEX ( VALUES ( FactOrderItems[OrderID] ), CALCULATE ( MAX ( FactOrderItems[ApprovalHours] ) ) )
+			```
+		formatString: 0.0
+		displayFolder: 3. Delivery
+		lineageTag: 5e313f72-5da4-5f0d-9ec1-5a8f3f682fb4
+
+	/// Days from approval to hand-over to the carrier (seller preparation), per order.
+	measure 'Average Carrier Days' = ```
+			AVERAGEX ( VALUES ( FactOrderItems[OrderID] ), CALCULATE ( MAX ( FactOrderItems[CarrierDays] ) ) )
+			```
+		formatString: 0.0
+		displayFolder: 3. Delivery
+		lineageTag: 4fa0a7ae-e440-5f9d-9d5c-a172761a8847
+
+	/// Days from the carrier to the customer, per order.
+	measure 'Average Transport Days' = ```
+			AVERAGEX ( VALUES ( FactOrderItems[OrderID] ), CALCULATE ( MAX ( FactOrderItems[TransportDays] ) ) )
+			```
+		formatString: 0.0
+		displayFolder: 3. Delivery
+		lineageTag: 03ed939c-2371-53a4-9ef8-44eae2eb3c4f
+
+	/// Delivered orders that arrived after the estimated date.
+	measure 'Late Orders' = ```
+			CALCULATE ( DISTINCTCOUNT ( FactOrderItems[OrderID] ), FactOrderItems[IsOnTime] = FALSE () )
+			```
+		formatString: #,0
+		displayFolder: 3. Delivery
+		lineageTag: 5cb9b580-467d-5259-a0db-5bc4e902c824
+
+	/// KPI 7. Score (1-5) of the latest review, averaged per order. Orders without review are ignored.
+	measure 'Average Review Score' = ```
+			AVERAGEX ( VALUES ( FactOrderItems[OrderID] ), CALCULATE ( MAX ( FactOrderItems[ReviewScore] ) ) )
+			```
+		formatString: 0.00
+		displayFolder: 4. Satisfaction
+		lineageTag: 4195de18-feaf-5ee2-b096-43b9e9207be0
+
+	/// Orders canceled or unavailable.
+	measure 'Failed Orders' = ```
+			CALCULATE ( DISTINCTCOUNT ( FactOrderItems[OrderID] ), DimOrderStatus[IsFailed] = TRUE () )
+			```
+		formatString: #,0
+		displayFolder: 4. Satisfaction
+		lineageTag: 8d8a4398-8fe0-5a4b-bd5d-0c09bfb1e179
+
+	/// KPI 9. Canceled + unavailable orders among all orders.
+	measure 'Order Cancellation Rate' = ```
+			DIVIDE ( [Failed Orders], [Number of Orders] )
+			```
+		formatString: 0.00%
+		displayFolder: 4. Satisfaction
+		lineageTag: ad0f6ddc-ad9c-5d40-959d-bac4e0a884de
+
+	/// Centre of the selected places, used to position the map bubbles (no geocoding needed).
+	measure 'Average Latitude' = ```
+			AVERAGE ( DimGeography[Latitude] )
+			```
+		formatString: 0.0000
+		displayFolder: 5. Geography
+		lineageTag: 572401a4-0089-5e4f-aaee-cba4e224d3ca
+
+	/// Centre of the selected places, used to position the map bubbles.
+	measure 'Average Longitude' = ```
+			AVERAGE ( DimGeography[Longitude] )
+			```
+		formatString: 0.0000
+		displayFolder: 5. Geography
+		lineageTag: be2d9397-9476-5ba2-a758-6aed9331c99c
+
+	/// Name of the state shown on the State profile drill-through page.
+	measure 'Selected State' = ```
+			SELECTEDVALUE ( DimGeography[StateName], "All states" )
+			```
+		displayFolder: 5. Geography
+		lineageTag: 94b24839-04fc-528b-8733-fb48a47d3aa8
+
+	/// Share of the revenue made by the place on the row (state, region...).
+	measure 'Revenue Share' = ```
+			DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], REMOVEFILTERS ( DimGeography ) ) )
+			```
+		formatString: 0.0%
+		displayFolder: 5. Geography
+		lineageTag: ca090085-f446-561b-86e9-52da6c20054c
+
+	/// Phase 1 target of Average Order Value (> 140).
+	measure 'AOV Target' = ```
+			140
+			```
+		formatString: \R\$ #,0
+		displayFolder: 6. Targets
+		lineageTag: 1e5e0043-624f-555c-8bbe-a07eb38183f5
+
+	/// Phase 1 target of Revenue Achievement Rate (>= 1).
+	measure 'Achievement Target' = ```
+			1
+			```
+		formatString: 0.0%
+		displayFolder: 6. Targets
+		lineageTag: c510d2ed-edfa-586b-867a-d46d0ededf7f
+
+	/// Phase 1 target of On-Time Delivery Rate (> 0.92).
+	measure 'On-Time Target' = ```
+			0.92
+			```
+		formatString: 0.0%
+		displayFolder: 6. Targets
+		lineageTag: d2837660-e35d-54e1-8a8f-069bed9dc084
+
+	/// Phase 1 target of Average Delivery Time (< 10).
+	measure 'Delivery Time Target' = ```
+			10
+			```
+		formatString: 0.0
+		displayFolder: 6. Targets
+		lineageTag: 168f9dbc-cc0a-5c7c-947b-2982d3cee083
+
+	/// Phase 1 target of Average Review Score (>= 4.2).
+	measure 'Review Score Target' = ```
+			4.2
+			```
+		formatString: 0.00
+		displayFolder: 6. Targets
+		lineageTag: ee56820e-285f-5427-a7ae-c97c81247648
+
+	/// Phase 1 target of Freight Ratio (< 0.2).
+	measure 'Freight Ratio Target' = ```
+			0.2
+			```
+		formatString: 0.0%
+		displayFolder: 6. Targets
+		lineageTag: 363e1853-b1bd-57f6-9123-7bbe2be6c41e
+
+	/// Phase 1 target of Order Cancellation Rate (< 0.01).
+	measure 'Cancellation Target' = ```
+			0.01
+			```
+		formatString: 0.00%
+		displayFolder: 6. Targets
+		lineageTag: 82a4b808-9906-51fe-b996-1619b106f0cf
+
+	/// Phase 1 target of Repeat Customer Rate (> 0.05).
+	measure 'Repeat Customer Target' = ```
+			0.05
+			```
+		formatString: 0.0%
+		displayFolder: 6. Targets
+		lineageTag: 2dc198f0-451d-5e05-a646-e036c80d708c
+
+	/// Phase 1 target of Revenue Growth YoY (> 0).
+	measure 'Growth Target' = ```
+			0
+			```
+		formatString: 0.0%
+		displayFolder: 6. Targets
+		lineageTag: 2bc29689-ce4a-5063-8352-ebb7b6560fba
+
+	/// Phase 1 target of Seller Concentration (< 0.6).
+	measure 'Concentration Target' = ```
+			0.6
+			```
+		formatString: 0.0%
+		displayFolder: 6. Targets
+		lineageTag: f6bc55c7-d66f-58c0-9db9-6acabfd4b21d
+
+	/// Green when Average Order Value meets its target, red otherwise. Drives the card colour.
+	measure 'Color Average Order Value' = ```
+			VAR v = [Average Order Value]
+			RETURN
+			    IF ( ISBLANK ( v ), "#5B6478", IF ( v > [AOV Target], "#0B8457", "#D1495B" ) )
+			```
+		isHidden
+		displayFolder: 7. Status colours
+		lineageTag: 4cf49ecd-23b9-5e9e-af9d-b1c59c818975
+
+	/// Green when Revenue Achievement Rate meets its target, red otherwise. Drives the card colour.
+	measure 'Color Revenue Achievement Rate' = ```
+			VAR v = [Revenue Achievement Rate]
+			RETURN
+			    IF ( ISBLANK ( v ), "#5B6478", IF ( v >= [Achievement Target], "#0B8457", "#D1495B" ) )
+			```
+		isHidden
+		displayFolder: 7. Status colours
+		lineageTag: 9e826a9f-7143-546d-b66c-1e2e6366b946
+
+	/// Green when On-Time Delivery Rate meets its target, red otherwise. Drives the card colour.
+	measure 'Color On-Time Delivery Rate' = ```
+			VAR v = [On-Time Delivery Rate]
+			RETURN
+			    IF ( ISBLANK ( v ), "#5B6478", IF ( v > [On-Time Target], "#0B8457", "#D1495B" ) )
+			```
+		isHidden
+		displayFolder: 7. Status colours
+		lineageTag: eee377c6-3e2b-5174-b4da-636c52e0f00b
+
+	/// Green when Average Delivery Time meets its target, red otherwise. Drives the card colour.
+	measure 'Color Average Delivery Time' = ```
+			VAR v = [Average Delivery Time]
+			RETURN
+			    IF ( ISBLANK ( v ), "#5B6478", IF ( v < [Delivery Time Target], "#0B8457", "#D1495B" ) )
+			```
+		isHidden
+		displayFolder: 7. Status colours
+		lineageTag: cb4a6804-024f-52c1-951a-efd2e116d0c1
+
+	/// Green when Average Review Score meets its target, red otherwise. Drives the card colour.
+	measure 'Color Average Review Score' = ```
+			VAR v = [Average Review Score]
+			RETURN
+			    IF ( ISBLANK ( v ), "#5B6478", IF ( v >= [Review Score Target], "#0B8457", "#D1495B" ) )
+			```
+		isHidden
+		displayFolder: 7. Status colours
+		lineageTag: 6db4d2db-dc53-572a-b76a-2d3b044ec314
+
+	/// Green when Freight Ratio meets its target, red otherwise. Drives the card colour.
+	measure 'Color Freight Ratio' = ```
+			VAR v = [Freight Ratio]
+			RETURN
+			    IF ( ISBLANK ( v ), "#5B6478", IF ( v < [Freight Ratio Target], "#0B8457", "#D1495B" ) )
+			```
+		isHidden
+		displayFolder: 7. Status colours
+		lineageTag: 198e62bf-4167-5738-bd31-576a611577aa
+
+	/// Green when Order Cancellation Rate meets its target, red otherwise. Drives the card colour.
+	measure 'Color Order Cancellation Rate' = ```
+			VAR v = [Order Cancellation Rate]
+			RETURN
+			    IF ( ISBLANK ( v ), "#5B6478", IF ( v < [Cancellation Target], "#0B8457", "#D1495B" ) )
+			```
+		isHidden
+		displayFolder: 7. Status colours
+		lineageTag: 30f4aeee-aa65-5070-93b5-21fb015e7e5b
+
+	/// Green when Repeat Customer Rate meets its target, red otherwise. Drives the card colour.
+	measure 'Color Repeat Customer Rate' = ```
+			VAR v = [Repeat Customer Rate]
+			RETURN
+			    IF ( ISBLANK ( v ), "#5B6478", IF ( v > [Repeat Customer Target], "#0B8457", "#D1495B" ) )
+			```
+		isHidden
+		displayFolder: 7. Status colours
+		lineageTag: 5b2f94ab-39d0-5569-8681-d42486862d31
+
+	/// Green when Revenue Growth YoY meets its target, red otherwise. Drives the card colour.
+	measure 'Color Revenue Growth YoY' = ```
+			VAR v = [Revenue Growth YoY]
+			RETURN
+			    IF ( ISBLANK ( v ), "#5B6478", IF ( v > [Growth Target], "#0B8457", "#D1495B" ) )
+			```
+		isHidden
+		displayFolder: 7. Status colours
+		lineageTag: 5ec75beb-db8b-511e-8620-70ef694d1564
+
+	/// Green when Seller Concentration meets its target, red otherwise. Drives the card colour.
+	measure 'Color Seller Concentration' = ```
+			VAR v = [Seller Concentration]
+			RETURN
+			    IF ( ISBLANK ( v ), "#5B6478", IF ( v < [Concentration Target], "#0B8457", "#D1495B" ) )
+			```
+		isHidden
+		displayFolder: 7. Status colours
+		lineageTag: c7ffc906-043f-5235-9b1a-a73323c21446
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: 18396dff-147f-55cc-b7c7-9b3eb0902e57
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ```
+				{0}
+				```

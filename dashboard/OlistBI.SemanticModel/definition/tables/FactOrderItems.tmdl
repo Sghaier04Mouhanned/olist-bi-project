@@ -1,0 +1,313 @@
+/// One row per order item (an order without any item has one row with OrderItemID = 0)
+table FactOrderItems
+	lineageTag: 32fe4e5f-634a-5d45-83b7-4babb86d34b1
+
+	/// Order identifier (degenerate dimension)
+	column OrderID
+		dataType: string
+		lineageTag: 104656dc-ed45-5d63-8843-28c28a31c1a7
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Item number in the order (1, 2, ...); 0 = order without items
+	column OrderItemID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e07b69c8-68d4-51ac-9c14-676400fd7b25
+		summarizeBy: none
+		sourceColumn: OrderItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Purchase date (active relationship)
+	column PurchaseDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2bcc3c4-38b8-584f-b06c-a5c6b0923d39
+		summarizeBy: none
+		sourceColumn: PurchaseDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Payment approval date (inactive relationship)
+	column ApprovedDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b5de4b1b-f825-522f-8e45-3e10a4413276
+		summarizeBy: none
+		sourceColumn: ApprovedDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Delivery to the customer (inactive relationship)
+	column DeliveredDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fa3a4137-937d-573b-a574-672eba461bec
+		summarizeBy: none
+		sourceColumn: DeliveredDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Estimated delivery date (inactive relationship)
+	column EstimatedDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b08ff3f9-a3c2-5fe3-8159-ab371627912a
+		summarizeBy: none
+		sourceColumn: EstimatedDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Customer of the order
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 08b09934-6db4-5703-bdab-9d5da95f085b
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Where the customer is (active relationship)
+	column CustomerGeographyKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65fb4805-a24b-55bc-8c61-44b65b895d4c
+		summarizeBy: none
+		sourceColumn: CustomerGeographyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Product of the item
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4d4840ec-de85-547d-870c-1757e5fce06a
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Seller of the item
+	column SellerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 98a371e8-86f9-576d-a535-f98a1c68d3fa
+		summarizeBy: none
+		sourceColumn: SellerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Where the seller is (inactive relationship)
+	column SellerGeographyKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 55767512-4ef3-5bc4-8ffc-bbdf303eeb75
+		summarizeBy: none
+		sourceColumn: SellerGeographyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Status of the order
+	column OrderStatusKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 64729e76-6817-5194-b961-9c4bed98c641
+		summarizeBy: none
+		sourceColumn: OrderStatusKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Main payment type of the order
+	column PaymentTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 122dc7f6-921c-53c6-aa7d-05bc888b15cf
+		summarizeBy: none
+		sourceColumn: PaymentTypeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Units (1 per item, 0 for an order without items)
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9f25e800-5ba4-5c9b-af53-a285efacf055
+		summarizeBy: none
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Item price in BRL (basis of revenue)
+	column Price
+		dataType: decimal
+		isHidden
+		formatString: \R\$ #,0.00
+		lineageTag: d216a25e-3c90-53fb-8f81-72221f432350
+		summarizeBy: none
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Freight charged for the item in BRL
+	column FreightValue
+		dataType: decimal
+		isHidden
+		formatString: \R\$ #,0.00
+		lineageTag: f18e96b2-d099-5a75-8e67-c9460bcec331
+		summarizeBy: none
+		sourceColumn: FreightValue
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Share of the order's payments carried by this item (BRL)
+	column AllocatedPayment
+		dataType: decimal
+		isHidden
+		formatString: \R\$ #,0.00
+		lineageTag: b982141b-d6bd-51ad-98f7-17f1860da202
+		summarizeBy: none
+		sourceColumn: AllocatedPayment
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Number of installments of the order
+	column Installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 45ecce30-3aa9-5560-9cc2-9767a546637a
+		summarizeBy: none
+		sourceColumn: Installments
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Review score 1-5 of the order
+	column ReviewScore
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ed6ccd9-aefe-521e-9390-9987c9364af2
+		summarizeBy: none
+		sourceColumn: ReviewScore
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Days from purchase to delivery
+	column DeliveryDays
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 70dbdc54-5163-5278-9303-47d8e4e3de08
+		summarizeBy: none
+		sourceColumn: DeliveryDays
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Days late versus the estimate (> 0 = late)
+	column DelayDays
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54b08b6e-1bb5-5abe-b9c1-54b6348087ce
+		summarizeBy: none
+		sourceColumn: DelayDays
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 if delivered on or before the estimated date
+	column IsOnTime
+		dataType: boolean
+		isHidden
+		lineageTag: 9e65f48e-b034-5a61-abdc-2ed4110d5edd
+		summarizeBy: none
+		sourceColumn: IsOnTime
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Hours from purchase to payment approval
+	column ApprovalHours
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: c1e31340-6995-5b32-bafc-31cce2985203
+		summarizeBy: none
+		sourceColumn: ApprovalHours
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Days from approval to hand-over to the carrier
+	column CarrierDays
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: c2ccb189-19b6-595a-a200-f5d07b63dd0a
+		summarizeBy: none
+		sourceColumn: CarrierDays
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Days from the carrier to the customer
+	column TransportDays
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: b52d6691-d30b-56d4-850b-e0f28e375302
+		summarizeBy: none
+		sourceColumn: TransportDays
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Hour of purchase 0-23
+	column PurchaseHour
+		dataType: int64
+		formatString: 0
+		lineageTag: 6823ee8e-b5af-524a-8f94-88540b29e010
+		summarizeBy: none
+		sourceColumn: PurchaseHour
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rank of the order among the orders of the same person
+	column CustomerOrderSeq
+		dataType: int64
+		formatString: 0
+		lineageTag: a7c989d0-5748-53e2-b980-11e300e4dea7
+		summarizeBy: none
+		sourceColumn: CustomerOrderSeq
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Data-quality exception, NULL if none
+	column DQ_Flag
+		dataType: string
+		lineageTag: 62fdb030-4dc7-5821-9cdf-1b8b44f73a6d
+		summarizeBy: none
+		sourceColumn: DQ_Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactOrderItems = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(server, database),
+				    Data = Source{[Schema="dw", Item="FactOrderItems"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

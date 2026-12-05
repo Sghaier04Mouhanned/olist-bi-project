@@ -1,0 +1,43 @@
+/// One row per payment type
+table DimPaymentType
+	lineageTag: 7951e6ab-dcda-51e8-bd2e-016179d32f77
+
+	/// Surrogate key (IDENTITY)
+	column PaymentTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 931ed225-82c0-5ec2-baf3-bdf3bc996257
+		summarizeBy: none
+		sourceColumn: PaymentTypeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Payment type as in the source
+	column PaymentTypeCode
+		dataType: string
+		lineageTag: fa587727-3574-5e44-89ad-2d8c7daed5cc
+		summarizeBy: none
+		sourceColumn: PaymentTypeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Display label
+	column PaymentTypeLabel
+		dataType: string
+		lineageTag: a591aa30-3981-5237-b804-0ca09e351b92
+		summarizeBy: none
+		sourceColumn: PaymentTypeLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPaymentType = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(server, database),
+				    Data = Source{[Schema="dw", Item="DimPaymentType"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

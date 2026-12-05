@@ -1,0 +1,34 @@
+/// One row per seller
+table DimSeller
+	lineageTag: e75c5ab6-a400-5195-99b0-782d7a47df4f
+
+	/// Surrogate key (IDENTITY)
+	column SellerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aa4f35d8-1d9c-5ac4-8d69-09e7708db54f
+		summarizeBy: none
+		sourceColumn: SellerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Business key
+	column SellerID
+		dataType: string
+		lineageTag: 814f8105-a88c-502f-9063-3885dea7f86b
+		summarizeBy: none
+		sourceColumn: SellerID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSeller = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(server, database),
+				    Data = Source{[Schema="dw", Item="DimSeller"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

@@ -19,7 +19,7 @@ Dataset: Olist Brazilian E-Commerce (Kaggle), Sept 2016 - Oct 2018.
 | data_raw | Source CSVs (download instructions inside) |
 | dw_design | Star schema diagram, SQL script, data dictionary, measure definitions |
 | etl | SSIS solution, ETL report, backup / generation scripts |
-| dashboard | Power BI .pbix, PDF export, DAX list |
+| dashboard | Power BI project (.pbip), DAX list, page previews; .pbix and PDF export for the submission |
 | report | Use case proposal, insights report |
 | presentation | Final slides |
 
@@ -44,10 +44,27 @@ DimGeography (customer and seller location) are role-playing dimensions.
 the diagram and the SSIS destinations are generated from it (`python dw_design/build_design.py`,
 `python etl/generator/build_packages.py`).
 
+## Phase 3 — Power BI dashboard
+Five pages on the star schema: **Executive Summary** (the 12 Phase 1 KPIs, green or red against their
+target), **Sales & Customers** and **Delivery & Reviews** (deep dives: rankings, comparisons, trends),
+**Geography** (Azure map, customer vs seller region, state ranking) and a **State Profile** drill-through
+page. Navigation buttons and 4 slicers synced on every page. 55 DAX measures, including time intelligence
+(SAMEPERIODLASTYEAR, TOTALYTD, DATEADD) and ratios with DIVIDE.
+
+| Deliverable | File |
+|---|---|
+| Power BI report | `dashboard/OlistBI.pbip` (open in Power BI Desktop, *Save as* `.pbix` for the submission) |
+| DAX measures with explanations | `dashboard/DAX_measures.md`, `DAX_measures.pdf` |
+| PDF export of all pages | *File › Export › Export to PDF* in Power BI Desktop (steps in `dashboard/README.md`) |
+| Page previews | `dashboard/preview/*.png` |
+
+![Executive Summary](dashboard/preview/1_Executive.png)
+
 ## Reproduce
 1. Download the 9 CSV files into `data_raw/` and copy them to `C:\Users\Public\olist_data\`.
 2. SSMS: run `dw_design/01_create_database.sql`, `02_create_staging.sql`, `04_create_warehouse.sql`,
    `05_create_etl_views.sql`.
 3. Visual Studio: open `etl/OlistETL.sln`, execute `00_Master.dtsx` (details in `etl/README.md`).
 4. SSMS: `SELECT * FROM etl.vw_RowReconciliation;` — 17 lines, all OK.
-5. Power BI: open the .pbix in `dashboard/` (Phase 3).
+5. Power BI Desktop: open `dashboard/OlistBI.pbip`, set the `server` parameter if it is not `localhost`,
+   *Refresh* (details in `dashboard/README.md`).

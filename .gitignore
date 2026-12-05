@@ -12,6 +12,8 @@ obj/
 # Power BI temp
 *.pbix.tmp
 .pbi/
+# Python
+__pycache__/
 # OS / editor
 Thumbs.db
 .DS_Store

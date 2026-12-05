@@ -1,0 +1,141 @@
+/// One row per product
+table DimProduct
+	lineageTag: 1b0c0556-1fa7-56f3-a2e8-c8bf3e26dde2
+
+	/// Surrogate key (IDENTITY)
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 643a7b81-e159-5fd6-8281-ddca6fce58f2
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Business key
+	column ProductID
+		dataType: string
+		lineageTag: e3a45a0c-702b-5d78-80e2-4bddb6a21bff
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Category in Portuguese
+	column CategoryPT
+		dataType: string
+		lineageTag: 763446f3-5855-5cd8-9d92-62998ebcf2cf
+		summarizeBy: none
+		sourceColumn: CategoryPT
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Category in English
+	column CategoryEN
+		dataType: string
+		lineageTag: bc9093dd-a8be-5813-a9e7-21515a30ec84
+		summarizeBy: none
+		sourceColumn: CategoryEN
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Characters in the product name
+	column NameLength
+		dataType: int64
+		formatString: 0
+		lineageTag: ffcc9417-18ca-569a-9a43-1901c50748c0
+		summarizeBy: none
+		sourceColumn: NameLength
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Characters in the description
+	column DescriptionLength
+		dataType: int64
+		formatString: 0
+		lineageTag: 64fc2d54-efde-5b47-879f-1e68aad0e18d
+		summarizeBy: none
+		sourceColumn: DescriptionLength
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Number of photos
+	column PhotosQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a819373-846e-54cc-aa02-b735cefc992f
+		summarizeBy: none
+		sourceColumn: PhotosQty
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Weight in grams
+	column WeightG
+		dataType: int64
+		formatString: 0
+		lineageTag: 77fde08d-9689-5ef9-afc3-6cf460ad36a1
+		summarizeBy: none
+		sourceColumn: WeightG
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Package length (cm)
+	column LengthCm
+		dataType: int64
+		formatString: 0
+		lineageTag: 793c7a08-a9e0-5713-ac4d-210a1c35ec78
+		summarizeBy: none
+		sourceColumn: LengthCm
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Package height (cm)
+	column HeightCm
+		dataType: int64
+		formatString: 0
+		lineageTag: 67db8302-969a-587e-a91a-3cb98bb5d67e
+		summarizeBy: none
+		sourceColumn: HeightCm
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Package width (cm)
+	column WidthCm
+		dataType: int64
+		formatString: 0
+		lineageTag: 86eeaa41-5ffa-5be2-85e3-584aaa0175ae
+		summarizeBy: none
+		sourceColumn: WidthCm
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Package volume (cm3)
+	column VolumeCm3
+		dataType: int64
+		formatString: 0
+		lineageTag: 590bfd64-5f7c-5660-bbd3-533fcf141dbd
+		summarizeBy: none
+		sourceColumn: VolumeCm3
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Weight band
+	column WeightClass
+		dataType: string
+		lineageTag: 63e0568e-decd-5240-99f7-a3c81401ade5
+		summarizeBy: none
+		sourceColumn: WeightClass
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(server, database),
+				    Data = Source{[Schema="dw", Item="DimProduct"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
