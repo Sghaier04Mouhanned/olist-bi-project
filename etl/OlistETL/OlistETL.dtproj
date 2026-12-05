@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <DeploymentModel>Project</DeploymentModel>
+  <ProductVersion>15.0.2000.180</ProductVersion>
+  <SchemaVersion>9.0.1.0</SchemaVersion>
+  <Database>
+    <Name>OlistETL.database</Name>
+    <FullPath>OlistETL.database</FullPath>
+  </Database>
+  <DataSources />
+  <DataSourceViews />
+  <DeploymentModelSpecificContent>
+    <Manifest>
+      <SSIS:Project SSIS:ProtectionLevel="DontSaveSensitive" xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
+        <SSIS:Properties>
+          <SSIS:Property SSIS:Name="ID">{EC981FA0-40D1-564A-BBEF-CF9571A04D8B}</SSIS:Property>
+          <SSIS:Property SSIS:Name="Name">OlistETL</SSIS:Property>
+          <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+          <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+          <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
+          <SSIS:Property SSIS:Name="VersionComments"></SSIS:Property>
+          <SSIS:Property SSIS:Name="CreationDate">2026-12-04T12:00:00</SSIS:Property>
+          <SSIS:Property SSIS:Name="CreatorName">Olist BI team</SSIS:Property>
+          <SSIS:Property SSIS:Name="CreatorComputerName">OLIST-BI</SSIS:Property>
+          <SSIS:Property SSIS:Name="Description">Olist data warehouse ETL (star schema)</SSIS:Property>
+          <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
+        </SSIS:Properties>
+        <SSIS:Packages><SSIS:Package SSIS:Name="00_Master.dtsx" SSIS:EntryPoint="1" /><SSIS:Package SSIS:Name="01_Load_Staging.dtsx" SSIS:EntryPoint="0" /><SSIS:Package SSIS:Name="02_Load_Dimensions.dtsx" SSIS:EntryPoint="0" /><SSIS:Package SSIS:Name="03_Load_Fact.dtsx" SSIS:EntryPoint="0" /></SSIS:Packages>
+        <SSIS:ConnectionManagers />
+        <SSIS:DeploymentInfo>
+          <SSIS:ProjectConnectionParameters />
+          <SSIS:PackageInfo><SSIS:PackageMetaData SSIS:Name="00_Master.dtsx"><SSIS:Properties><SSIS:Property SSIS:Name="ID">{2F15A083-9A14-58B7-A24D-0746AFE1AB39}</SSIS:Property><SSIS:Property SSIS:Name="Name">00_Master</SSIS:Property><SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property><SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property><SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property><SSIS:Property SSIS:Name="VersionComments"></SSIS:Property><SSIS:Property SSIS:Name="VersionGUID">{1C1F9436-4406-5AB4-A770-A3530DC7BFB8}</SSIS:Property><SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property><SSIS:Property SSIS:Name="Description">Runs the whole ETL: staging, dimensions, fact, then checks the row counts.</SSIS:Property><SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property></SSIS:Properties><SSIS:Parameters /></SSIS:PackageMetaData><SSIS:PackageMetaData SSIS:Name="01_Load_Staging.dtsx"><SSIS:Properties><SSIS:Property SSIS:Name="ID">{83C52D64-6DAD-51F1-BA19-4EA7E9094F98}</SSIS:Property><SSIS:Property SSIS:Name="Name">01_Load_Staging</SSIS:Property><SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property><SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property><SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property><SSIS:Property SSIS:Name="VersionComments"></SSIS:Property><SSIS:Property SSIS:Name="VersionGUID">{B2544DF7-C986-5E7C-B145-0C66156B8B95}</SSIS:Property><SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property><SSIS:Property SSIS:Name="Description">Loads the 9 Olist CSV files into the stg tables (truncate + BULK INSERT).</SSIS:Property><SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property></SSIS:Properties><SSIS:Parameters /></SSIS:PackageMetaData><SSIS:PackageMetaData SSIS:Name="02_Load_Dimensions.dtsx"><SSIS:Properties><SSIS:Property SSIS:Name="ID">{5B6774BF-480F-59B4-B1EC-41E6FF0D1862}</SSIS:Property><SSIS:Property SSIS:Name="Name">02_Load_Dimensions</SSIS:Property><SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property><SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property><SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property><SSIS:Property SSIS:Name="VersionComments"></SSIS:Property><SSIS:Property SSIS:Name="VersionGUID">{55D08A9C-126B-59DC-904A-AF245E4821B1}</SSIS:Property><SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property><SSIS:Property SSIS:Name="Description">Truncate step, then one data flow per dimension of the star schema.</SSIS:Property><SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property></SSIS:Properties><SSIS:Parameters /></SSIS:PackageMetaData><SSIS:PackageMetaData SSIS:Name="03_Load_Fact.dtsx"><SSIS:Properties><SSIS:Property SSIS:Name="ID">{00128271-1D7B-5601-93BE-4B0269C1550B}</SSIS:Property><SSIS:Property SSIS:Name="Name">03_Load_Fact</SSIS:Property><SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property><SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property><SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property><SSIS:Property SSIS:Name="VersionComments"></SSIS:Property><SSIS:Property SSIS:Name="VersionGUID">{263FD7FB-1E62-534F-82D0-276769DC5141}</SSIS:Property><SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property><SSIS:Property SSIS:Name="Description">Loads dw.FactOrderItems (grain: one order item) with the surrogate keys of the dimensions.</SSIS:Property><SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property></SSIS:Properties><SSIS:Parameters /></SSIS:PackageMetaData></SSIS:PackageInfo>
+        </SSIS:DeploymentInfo>
+      </SSIS:Project>
+    </Manifest>
+  </DeploymentModelSpecificContent>
+  <ConfigurationManager>
+    <Configurations>
+      <Configuration>
+        <Name>Development</Name>
+        <Options>
+          <OutputPath>bin</OutputPath>
+          <ConnectionMappings />
+          <ConnectionProviderMappings />
+          <ConnectionSecurityMappings />
+          <DatabaseStorageLocations />
+          <TargetServerVersion>SQLServer2019</TargetServerVersion>
+          <ParameterConfigurationValues>
+            <ConfigurationSetting>
+              <Id>LastDeploymentPath</Id>
+              <Name>LastDeploymentPath</Name>
+              <Value xsi:type="xsd:string" />
+            </ConfigurationSetting>
+          </ParameterConfigurationValues>
+        </Options>
+      </Configuration>
+    </Configurations>
+  </ConfigurationManager>
+  <Packages><Package><Name>00_Master.dtsx</Name><FullPath>00_Master.dtsx</FullPath></Package><Package><Name>01_Load_Staging.dtsx</Name><FullPath>01_Load_Staging.dtsx</FullPath></Package><Package><Name>02_Load_Dimensions.dtsx</Name><FullPath>02_Load_Dimensions.dtsx</FullPath></Package><Package><Name>03_Load_Fact.dtsx</Name><FullPath>03_Load_Fact.dtsx</FullPath></Package></Packages>
+</Project>

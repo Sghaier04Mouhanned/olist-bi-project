@@ -23,8 +23,31 @@ Dataset: Olist Brazilian E-Commerce (Kaggle), Sept 2016 - Oct 2018.
 | report | Use case proposal, insights report |
 | presentation | Final slides |
 
+## Phase 2 — data warehouse and ETL (star schema)
+**Star schema:** one fact table `dw.FactOrderItems` (grain: one order item; the 775 orders without items
+have one row with `OrderItemID = 0`) and 7 dimensions, all linked directly to the fact: DimDate,
+DimGeography, DimCustomer, DimSeller, DimProduct, DimOrderStatus, DimPaymentType. DimDate (4 dates) and
+DimGeography (customer and seller location) are role-playing dimensions.
+
+| Deliverable | File |
+|---|---|
+| Data profiling | `dw_design/data_profiling.md` (+ `03_profiling.sql` for SSMS) |
+| Star schema diagram | `dw_design/star_schema.png`, `star_schema.pdf` |
+| SQL scripts that create the warehouse | `dw_design/01`, `02`, `04`, `05` `*.sql` |
+| Data dictionary | `dw_design/data_dictionary.xlsx` |
+| Measure definitions (1 page) | `dw_design/measure_definitions.pdf` |
+| SSIS solution | `etl/OlistETL.sln` (4 packages in `etl/OlistETL/`) |
+| ETL report (2 pages) | `etl/ETL_report.pdf` |
+| Loaded warehouse | generation scripts above + `OlistDW.bak` in the submission ZIP (not in git) |
+
+`dw_design/model.py` is the single definition of every table: the SQL scripts (02, 04), the data dictionary,
+the diagram and the SSIS destinations are generated from it (`python dw_design/build_design.py`,
+`python etl/generator/build_packages.py`).
+
 ## Reproduce
-1. Download the data into `data_raw/`.
-2. Run the SQL script in `dw_design/` to create database `OlistDW` (schemas `stg`, `dw`).
-3. Run the SSIS solution in `etl/`.
-4. Open the .pbix in `dashboard/`.
+1. Download the 9 CSV files into `data_raw/` and copy them to `C:\Users\Public\olist_data\`.
+2. SSMS: run `dw_design/01_create_database.sql`, `02_create_staging.sql`, `04_create_warehouse.sql`,
+   `05_create_etl_views.sql`.
+3. Visual Studio: open `etl/OlistETL.sln`, execute `00_Master.dtsx` (details in `etl/README.md`).
+4. SSMS: `SELECT * FROM etl.vw_RowReconciliation;` — 17 lines, all OK.
+5. Power BI: open the .pbix in `dashboard/` (Phase 3).

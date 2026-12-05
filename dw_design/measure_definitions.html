@@ -1,80 +1,51 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Measure Definitions</title>
-<style>
-  @page { size: A4 landscape; margin: 8mm 10mm; }
-  * { box-sizing: border-box; }
-  body { font-family: Arial, Helvetica, sans-serif; font-size: 7.8pt; color: #1a1a1a; margin: 0; line-height: 1.3; }
-  h1 { font-size: 15pt; margin: 0 0 1mm; color: #1F3864; }
-  .sub { color: #555; margin: 0 0 2mm; font-size: 8pt; }
-  table { width: 100%; border-collapse: collapse; }
-  th { background: #1F3864; color: #fff; text-align: left; padding: 1.2mm 1.6mm; font-size: 7.6pt; }
-  td { border-bottom: 1px solid #d0d7e2; padding: 1mm 1.6mm; vertical-align: top; }
-  tr:nth-child(even) td { background: #f4f7fb; }
-  td.n { color: #1F3864; font-weight: bold; text-align: center; }
-  td.k { font-weight: bold; white-space: nowrap; }
-  code { font-family: Consolas, "Courier New", monospace; font-size: 7.2pt; color: #233; }
-  .t { white-space: nowrap; font-weight: bold; color: #1F3864; }
-  h2 { font-size: 9.5pt; margin: 2.5mm 0 1mm; color: #1F3864; }
-  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; margin: 0; padding-left: 4mm; }
-  .rules li { margin-bottom: 0.4mm; }
-</style>
-</head>
-<body>
-<h1>Measure Definitions — Olist E-Commerce BI</h1>
-<p class="sub">Data warehouse <b>OlistDW</b> (schema dw). Facts: FactSales (1 row per order item), FactOrders (1 row per order), FactPayments (1 row per payment). Amounts in Brazilian reais (BRL). Targets are set by the project team; the source contains no sales targets, costs or profit.</p>
-
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Measure Definitions</title><style>
+@page { size: A4 landscape; margin: 6mm 8mm; }
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 7pt; color: #1a1a1a; margin: 0; line-height: 1.18; }
+h1 { font-size: 14pt; margin: 0 0 .8mm; color: #1F3864; }
+h2 { font-size: 9pt; margin: 2mm 0 .8mm; color: #1F3864; }
+.sub { color: #555; margin: 0 0 1.5mm; font-size: 7.6pt; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { background: #1F3864; color: #fff; text-align: left; padding: .9mm 1.2mm; font-size: 7.1pt; }
+td { border-bottom: 1px solid #d0d7e2; padding: .3mm 1.2mm; vertical-align: top; overflow-wrap: anywhere; }
+tr:nth-child(even) td { background: #f4f7fb; }
+td.n { color: #1F3864; font-weight: bold; text-align: center; }
+td.k { font-weight: bold; color: #1F3864; }
+td.b { }
+td.m { font-weight: bold; text-align: center; } td.y { color: #2e7d32; } td.x { color: #c62828; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 6.4pt; color: #233; }
+.cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5mm; }
+ul { margin: 0; padding-left: 4mm; } li { margin-bottom: .4mm; }
+</style></head><body>
+<h1>Measure Definitions &mdash; Olist E-Commerce BI</h1>
+<p class="sub">Star schema <code>OlistDW.dw</code>: <b>FactOrderItems</b> (grain: one order item; an order without items has one row with
+OrderItemID = 0) and DimDate, DimGeography, DimCustomer, DimProduct, DimSeller, DimOrderStatus, DimPaymentType. Amounts in BRL. KPIs and targets from the
+Phase 1 proposal; <b>baseline</b> = value on the whole loaded warehouse (Sep 2016 &ndash; Oct 2018), the figure Power BI must reproduce.</p>
 <table>
-  <thead>
-    <tr><th>#</th><th>Measure</th><th>Description</th><th>Calculation</th><th>Source</th><th>Unit</th><th>Target</th><th>Business purpose</th></tr>
-  </thead>
-  <tbody>
-    <tr><td class="n">1</td><td class="k">Total Revenue</td><td>Value of items sold, excluding freight and failed orders</td>
-      <td><code>SUM(Price)</code> where order status is not Failed</td><td>FactSales</td><td>BRL</td><td class="t">&gt; same period last year</td><td>Monitor sales performance</td></tr>
-    <tr><td class="n">2</td><td class="k">Delivered Orders</td><td>Number of orders delivered to the customer</td>
-      <td><code>COUNT(orders)</code> where IsDelivered = 1</td><td>FactOrders</td><td>orders</td><td class="t">+10% per year</td><td>Measure fulfilled demand</td></tr>
-    <tr><td class="n">3</td><td class="k">Average Order Value</td><td>Average revenue per non-failed order</td>
-      <td><code>DIVIDE(Total Revenue, DISTINCTCOUNT(OrderID))</code></td><td>FactSales</td><td>BRL</td><td class="t">Stable or rising</td><td>Analyse customer spending</td></tr>
-    <tr><td class="n">4</td><td class="k">Freight Ratio</td><td>Freight charged as a share of item value</td>
-      <td><code>DIVIDE(SUM(FreightValue), Total Revenue)</code></td><td>FactSales</td><td>%</td><td class="t">&le; 15%</td><td>Control shipping cost weight on the customer</td></tr>
-    <tr><td class="n">5</td><td class="k">Average Delivery Days</td><td>Days from purchase to delivery to the customer</td>
-      <td><code>AVERAGE(DeliveryDays)</code>, delivered orders with a date</td><td>FactOrders</td><td>days</td><td class="t">&le; 10 days</td><td>Track logistics speed</td></tr>
-    <tr><td class="n">6</td><td class="k">On-Time Delivery Rate</td><td>Share of delivered orders arriving on or before the estimated date</td>
-      <td><code>DIVIDE(orders with IsOnTime = 1, orders with IsOnTime not blank)</code></td><td>FactOrders</td><td>%</td><td class="t">&ge; 95%</td><td>Keep the delivery promise</td></tr>
-    <tr><td class="n">7</td><td class="k">Average Review Score</td><td>Mean customer rating, latest review of each order</td>
-      <td><code>AVERAGE(ReviewScore)</code>, orders without review ignored</td><td>FactOrders</td><td>score 1–5</td><td class="t">&ge; 4.2</td><td>Measure customer satisfaction</td></tr>
-    <tr><td class="n">8</td><td class="k">Cancellation Rate</td><td>Share of all orders that failed (status <i>canceled</i> or <i>unavailable</i>)</td>
-      <td><code>DIVIDE(orders with IsFailed = 1, all orders)</code></td><td>FactOrders</td><td>%</td><td class="t">&le; 1%</td><td>Detect lost sales and stock problems</td></tr>
-    <tr><td class="n">9</td><td class="k">Repeat Customer Rate</td><td>Share of real customers (customer_unique_id) with 2 or more orders in the period</td>
-      <td><code>DIVIDE(persons with &ge; 2 orders, persons with &ge; 1 order)</code></td><td>FactOrders + DimCustomer</td><td>%</td><td class="t">&ge; 5%</td><td>Measure loyalty and retention</td></tr>
-    <tr><td class="n">10</td><td class="k">YoY Revenue Growth</td><td>Revenue change versus the same period of the previous year</td>
-      <td><code>DIVIDE(Revenue − Revenue PY, Revenue PY)</code>, PY = <code>SAMEPERIODLASTYEAR</code></td><td>FactSales + DimDate</td><td>%</td><td class="t">&ge; 10%</td><td>Analyse business evolution</td></tr>
-  </tbody>
+<colgroup><col style="width:2%"><col style="width:11%"><col style="width:15%"><col style="width:36%"><col style="width:4%">
+<col style="width:9%"><col style="width:10%"><col style="width:4%"><col style="width:9%"></colgroup>
+<tr><th>#</th><th>Measure</th><th>Description</th><th>Calculation (DAX on the star schema)</th><th>Unit</th><th>Target</th>
+<th>Baseline</th><th>Status</th><th>Business purpose</th></tr>
+<tr><td class="n">1</td><td class="k">Total Revenue</td><td>Value of the items of delivered orders (freight excluded)</td><td><code>CALCULATE(SUM(FactOrderItems[Price]), DimOrderStatus[IsDelivered] = TRUE)</code></td><td>BRL</td><td>Growing period over period</td><td class="b">13,221,498.11 BRL</td><td class="m ">&mdash;</td><td>Monitor sales performance (Q1-Q4)</td></tr><tr><td class="n">2</td><td class="k">Number of Orders</td><td>Orders placed, all statuses</td><td><code>DISTINCTCOUNT(FactOrderItems[OrderID])</code></td><td>orders</td><td>Growing, peaks at seasonal events</td><td class="b">99,441</td><td class="m ">&mdash;</td><td>Measure demand, seasonality (Q1, Q2)</td></tr><tr><td class="n">3</td><td class="k">Average Order Value</td><td>Revenue per delivered order</td><td><code>DIVIDE([Total Revenue], [Delivered Orders])</code></td><td>BRL</td><td>Above 140</td><td class="b">137.04 BRL</td><td class="m x">missed</td><td>Analyse customer spending (Q6)</td></tr><tr><td class="n">4</td><td class="k">Revenue Achievement Rate</td><td>Actual revenue vs target = previous year + 10%</td><td><code>DIVIDE([Total Revenue], [Revenue PY] * 1.10)</code></td><td>%</td><td>100% or more</td><td class="b">219.2% (Jan-Aug 2018)</td><td class="m y">met</td><td>Is the company reaching its target?</td></tr><tr><td class="n">5</td><td class="k">On-Time Delivery Rate</td><td>Delivered orders arriving on or before the estimated date</td><td><code>DIVIDE(CALCULATE(DISTINCTCOUNT(FactOrderItems[OrderID]), FactOrderItems[IsOnTime] = TRUE), CALCULATE(DISTINCTCOUNT(FactOrderItems[OrderID]), NOT ISBLANK(FactOrderItems[IsOnTime])))</code></td><td>%</td><td>Above 92%</td><td class="b">93.23%</td><td class="m y">met</td><td>Keep the delivery promise (Q7)</td></tr><tr><td class="n">6</td><td class="k">Average Delivery Time</td><td>Days from purchase to delivery, per order</td><td><code>AVERAGEX(VALUES(FactOrderItems[OrderID]), CALCULATE(MAX(FactOrderItems[DeliveryDays])))</code></td><td>days</td><td>Below 10 days</td><td class="b">12.50 days</td><td class="m x">missed</td><td>Logistics speed (Q8)</td></tr><tr><td class="n">7</td><td class="k">Average Review Score</td><td>Score of the latest review, per order</td><td><code>AVERAGEX(VALUES(FactOrderItems[OrderID]), CALCULATE(MAX(FactOrderItems[ReviewScore])))</code></td><td>1-5</td><td>4.2 or higher</td><td class="b">4.09</td><td class="m x">missed</td><td>Customer satisfaction (Q10)</td></tr><tr><td class="n">8</td><td class="k">Freight Ratio</td><td>Freight as a share of the item value</td><td><code>DIVIDE([Total Freight], [Total Revenue])</code></td><td>%</td><td>Below 20%</td><td class="b">16.63%</td><td class="m y">met</td><td>Weight of shipping in the price (Q11)</td></tr><tr><td class="n">9</td><td class="k">Order Cancellation Rate</td><td>Canceled + unavailable orders among all orders</td><td><code>DIVIDE(CALCULATE(DISTINCTCOUNT(FactOrderItems[OrderID]), DimOrderStatus[IsFailed] = TRUE), [Number of Orders])</code></td><td>%</td><td>Below 1%</td><td class="b">1.24%</td><td class="m x">missed</td><td>Lost sales, stock problems (Q12)</td></tr><tr><td class="n">10</td><td class="k">Repeat Customer Rate</td><td>Real customers (CustomerUniqueID) with 2 or more orders</td><td><code>DIVIDE(COUNTROWS(FILTER(VALUES(DimCustomer[CustomerUniqueID]), CALCULATE(DISTINCTCOUNT(FactOrderItems[OrderID])) >= 2)), [Customers])</code></td><td>%</td><td>Above 5%</td><td class="b">3.12%</td><td class="m x">missed</td><td>Loyalty and retention (Q13)</td></tr><tr><td class="n">11</td><td class="k">Revenue Growth (YoY)</td><td>Revenue vs the same period of the previous year</td><td><code>DIVIDE([Total Revenue] - [Revenue PY], [Revenue PY])</code></td><td>%</td><td>Positive</td><td class="b">+141.1% (Jan-Aug 2018 vs 2017)</td><td class="m y">met</td><td>Business evolution (Q2)</td></tr><tr><td class="n">12</td><td class="k">Seller Concentration</td><td>Revenue share of the top 10% sellers</td><td><code>DIVIDE(CALCULATE([Total Revenue], TOPN(ROUND(COUNTROWS(FILTER(VALUES(DimSeller[SellerKey]), [Total Revenue] > 0)) * 0.1, 0), VALUES(DimSeller[SellerKey]), [Total Revenue])), [Total Revenue])</code></td><td>%</td><td>Below 60%</td><td class="b">67.11%</td><td class="m x">missed</td><td>Dependence on a few sellers (Q5)</td></tr>
 </table>
-
+<div class="cols"><div>
 <h2>Supporting measures</h2>
-<table>
-  <thead><tr><th>Measure</th><th>Calculation</th><th>Used by</th><th>Measure</th><th>Calculation</th><th>Used by</th></tr></thead>
-  <tbody>
-    <tr><td class="k">Total Orders</td><td><code>COUNTROWS(FactOrders)</code></td><td>8</td>
-        <td class="k">Revenue PY</td><td><code>CALCULATE(Total Revenue, SAMEPERIODLASTYEAR(DimDate[FullDate]))</code></td><td>1, 10</td></tr>
-    <tr><td class="k">Failed Orders</td><td><code>COUNTROWS(FactOrders)</code> where IsFailed = 1</td><td>8</td>
-        <td class="k">Total Freight</td><td><code>SUM(FreightValue)</code> where status is not Failed</td><td>4</td></tr>
-    <tr><td class="k">Customers</td><td><code>DISTINCTCOUNT(DimCustomer[CustomerUniqueID])</code> over orders</td><td>9</td>
-        <td class="k">Total Payments</td><td><code>SUM(FactPayments[PaymentValue])</code></td><td>payment analysis</td></tr>
-  </tbody>
-</table>
-
+<table><colgroup><col style="width:24%"><col style="width:58%"><col style="width:18%"></colgroup>
+<tr><th>Measure</th><th>Calculation</th><th>Baseline</th></tr><tr><td class="k">Delivered Orders</td><td><code>CALCULATE(DISTINCTCOUNT(FactOrderItems[OrderID]), DimOrderStatus[IsDelivered] = TRUE)</code></td><td class="b">96,478</td></tr><tr><td class="k">Revenue PY</td><td><code>CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DimDate[FullDate]))</code></td><td class="b">time intelligence</td></tr><tr><td class="k">Total Freight</td><td><code>CALCULATE(SUM(FactOrderItems[FreightValue]), DimOrderStatus[IsDelivered] = TRUE)</code></td><td class="b">&mdash;</td></tr><tr><td class="k">Total Payments</td><td><code>SUM(FactOrderItems[AllocatedPayment])</code></td><td class="b">16,008,872.12 BRL</td></tr><tr><td class="k">Customers</td><td><code>CALCULATE(DISTINCTCOUNT(DimCustomer[CustomerUniqueID]), FactOrderItems)</code></td><td class="b">96,096</td></tr><tr><td class="k">Avg Approval Hours</td><td><code>AVERAGEX(VALUES(FactOrderItems[OrderID]), CALCULATE(MAX(FactOrderItems[ApprovalHours])))</code></td><td class="b">10.4 h</td></tr><tr><td class="k">Avg Carrier / Transport Days</td><td><code>same pattern on CarrierDays / TransportDays</code></td><td class="b">2.8 / 9.3 days</td></tr><tr><td class="k">Avg Installments</td><td><code>AVERAGEX(VALUES(FactOrderItems[OrderID]), CALCULATE(MAX(FactOrderItems[Installments])))</code></td><td class="b">2.93</td></tr><tr><td class="k">Revenue by Seller Region</td><td><code>CALCULATE([Total Revenue], USERELATIONSHIP(FactOrderItems[SellerGeographyKey], DimGeography[GeographyKey]))</code></td><td class="b">by region</td></tr></table>
+</div><div>
 <h2>Calculation rules</h2>
-<ul class="rules">
-  <li><b>Failed order</b> = status <i>canceled</i> or <i>unavailable</i> (DimOrderStatus.IsFailed). Excluded from revenue, counted in the cancellation rate.</li>
-  <li><b>Revenue = item price</b>, not payments: payments include freight, installment interest and vouchers, and cannot be split by product.</li>
-  <li><b>Order-level measures</b> (5–9) come from FactOrders so that multi-item orders are counted once and orders without items are included.</li>
-  <li><b>Year comparisons</b> use January–August (DimDate.IsJanToAug): Sept 2016–Dec 2016 and Sept–Oct 2018 are incomplete.</li>
-  <li><b>Delivery measures</b> use the purchase date; orders with no delivery date (not delivered or data-quality exceptions) are excluded.</li>
-  <li><b>Repeat customers</b> use customer_unique_id, because Olist creates a new customer_id for every order.</li>
-</ul>
-</body>
-</html>
+<ul>
+<li><b>One row per item, measures per order:</b> order-level values (delivery days, delay, on-time, review score, installments)
+are repeated on each item of the order, so they are averaged over <code>VALUES(OrderID)</code> and orders are counted with
+<code>DISTINCTCOUNT(OrderID)</code> &mdash; an order with 3 items counts once.</li>
+<li><b>Revenue</b> = item price of <i>delivered</i> orders (Phase 1 definition); freight and payments are separate measures.
+Payments are allocated to the items pro rata of price + freight, so <code>SUM(AllocatedPayment)</code> equals the paid total.</li>
+<li><b>Failed order</b> = status canceled or unavailable (<code>DimOrderStatus[IsFailed]</code>). The 775 orders without items are
+in the fact (OrderItemID 0), so the cancellation rate covers all 99,441 orders.</li>
+<li><b>Dates:</b> DimDate is related to PurchaseDateKey (active); ApprovedDateKey, DeliveredDateKey and EstimatedDateKey are inactive
+and used with <code>USERELATIONSHIP</code>. Mark DimDate as date table on FullDate.</li>
+<li><b>Year comparisons</b> use January&ndash;August (<code>DimDate[IsJanToAug]</code>): 2016 and Sep&ndash;Oct 2018 are incomplete.</li>
+<li><b>Places:</b> DimGeography is related to CustomerGeographyKey (active) and SellerGeographyKey (inactive): a measure by seller region uses <code>CALCULATE([Total Revenue], USERELATIONSHIP(FactOrderItems[SellerGeographyKey], DimGeography[GeographyKey]))</code>.</li>
+<li><b>Repeat customers</b> use CustomerUniqueID: Olist creates a new customer_id for every order.</li>
+</ul></div></div>
+</body></html>

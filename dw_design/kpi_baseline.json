@@ -1,0 +1,33 @@
+{
+ "rows_fact": 113425,
+ "orders": 99441,
+ "delivered_orders": 96478,
+ "customers_persons": 96096,
+ "places": 15235,
+ "total_revenue_delivered": 13221498.11,
+ "total_revenue_all_items": 13591643.7,
+ "average_order_value": 137.04,
+ "on_time_rate_pct": 93.23,
+ "average_delivery_days": 12.5,
+ "average_review_score": 4.086,
+ "freight_ratio_pct": 16.63,
+ "cancellation_rate_pct": 1.24,
+ "repeat_customer_rate_pct": 3.12,
+ "revenue_jan_aug_2017": 2993456.13,
+ "revenue_jan_aug_2018": 7218125.12,
+ "yoy_growth_jan_aug_pct": 141.13,
+ "revenue_achievement_jan_aug_2018_pct": 219.21,
+ "seller_concentration_top10pct": 67.11,
+ "payments_total": 16008872.12,
+ "avg_approval_hours": 10.42,
+ "avg_carrier_days": 2.81,
+ "avg_transport_days": 9.33,
+ "avg_installments": 2.93,
+ "orders_by_customer_region_pct": {
+  "Southeast": 68.6,
+  "South": 14.2,
+  "Northeast": 9.4,
+  "Central-West": 5.8,
+  "North": 1.9
+ }
+}
