@@ -255,37 +255,33 @@ BEGIN
     TRUNCATE TABLE dw.DimProduct;
     TRUNCATE TABLE dw.DimOrderStatus;
     TRUNCATE TABLE dw.DimPaymentType;
-    -- 3. Unknown members (key -1), used when a lookup finds no match
+    -- 3. Unknown members (key -1), used when a lookup finds no match.
+    --    The explicit -1 does not move the IDENTITY, so the first real key is 1.
+    --    (No DBCC CHECKIDENT RESEED: after TRUNCATE, RESEED 0 makes the first real key 0.)
     SET IDENTITY_INSERT dw.DimGeography ON;
     INSERT dw.DimGeography ([GeographyKey], [ZipCodePrefix], [City], [StateCode], [StateName], [Region], [Latitude], [Longitude])
     VALUES (-1, N'00000', N'Unknown', N'--', N'Unknown', N'Unknown', NULL, NULL);
     SET IDENTITY_INSERT dw.DimGeography OFF;
-    DBCC CHECKIDENT ('dw.DimGeography', RESEED, 0) WITH NO_INFOMSGS;   -- next key = 1
     SET IDENTITY_INSERT dw.DimCustomer ON;
     INSERT dw.DimCustomer ([CustomerKey], [CustomerID], [CustomerUniqueID])
     VALUES (-1, N'UNKNOWN', N'UNKNOWN');
     SET IDENTITY_INSERT dw.DimCustomer OFF;
-    DBCC CHECKIDENT ('dw.DimCustomer', RESEED, 0) WITH NO_INFOMSGS;   -- next key = 1
     SET IDENTITY_INSERT dw.DimSeller ON;
     INSERT dw.DimSeller ([SellerKey], [SellerID])
     VALUES (-1, N'UNKNOWN');
     SET IDENTITY_INSERT dw.DimSeller OFF;
-    DBCC CHECKIDENT ('dw.DimSeller', RESEED, 0) WITH NO_INFOMSGS;   -- next key = 1
     SET IDENTITY_INSERT dw.DimProduct ON;
     INSERT dw.DimProduct ([ProductKey], [ProductID], [CategoryPT], [CategoryEN], [NameLength], [DescriptionLength], [PhotosQty], [WeightG], [LengthCm], [HeightCm], [WidthCm], [VolumeCm3], [WeightClass])
     VALUES (-1, N'UNKNOWN', N'desconhecido', N'Unknown', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, N'Unknown');
     SET IDENTITY_INSERT dw.DimProduct OFF;
-    DBCC CHECKIDENT ('dw.DimProduct', RESEED, 0) WITH NO_INFOMSGS;   -- next key = 1
     SET IDENTITY_INSERT dw.DimOrderStatus ON;
     INSERT dw.DimOrderStatus ([OrderStatusKey], [StatusCode], [StatusLabel], [StatusGroup], [IsDelivered], [IsFailed])
     VALUES (-1, N'unknown', N'Unknown', N'Unknown', 0, 0);
     SET IDENTITY_INSERT dw.DimOrderStatus OFF;
-    DBCC CHECKIDENT ('dw.DimOrderStatus', RESEED, 0) WITH NO_INFOMSGS;   -- next key = 1
     SET IDENTITY_INSERT dw.DimPaymentType ON;
     INSERT dw.DimPaymentType ([PaymentTypeKey], [PaymentTypeCode], [PaymentTypeLabel])
     VALUES (-1, N'unknown', N'Unknown');
     SET IDENTITY_INSERT dw.DimPaymentType OFF;
-    DBCC CHECKIDENT ('dw.DimPaymentType', RESEED, 0) WITH NO_INFOMSGS;   -- next key = 1
     -- 4. re-create the foreign keys (the fact is empty, so this is instant)
     ALTER TABLE dw.FactOrderItems ADD CONSTRAINT FK_Fact_PurchaseDateKey FOREIGN KEY ([PurchaseDateKey]) REFERENCES dw.DimDate([DateKey]);
     ALTER TABLE dw.FactOrderItems ADD CONSTRAINT FK_Fact_ApprovedDateKey FOREIGN KEY ([ApprovedDateKey]) REFERENCES dw.DimDate([DateKey]);

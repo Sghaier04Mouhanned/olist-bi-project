@@ -19,6 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 SHOTS = HERE / "screenshots"
 OUT_HTML, OUT_PDF = HERE / "ETL_report.html", HERE / "ETL_report.pdf"
+MEMBERS = "Tasnim Skhiri, Mouhanned Sghaier, Moemen Azzi, Haythem Ftirich"  # same order as the Phase 1 proposal
 
 SHOT_LIST = {
     "01_master_control_flow.png": "00_Master: 01 &rarr; 02 &rarr; 03 &rarr; row-count check",
@@ -94,7 +95,12 @@ def rejects():
                        "ORDER BY 1, 3 DESC") or []
 
 
+FIG = [0]
+
+
 def shot(name, caption, height):
+    FIG[0] += 1
+    caption = f"Figure {FIG[0]}. {caption}"
     if (SHOTS / name).exists():
         body = f'<img src="screenshots/{name}" style="max-height:{height}mm">'
     else:
@@ -126,44 +132,56 @@ def main():
                 if rej else "<li>None: no row of this dataset breaks a rule (the reject path stays ready for bad files).</li>")
     rules = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td class='n'>{d}</td></tr>" for a, b, c, d in RULES)
     shots = list(SHOT_LIST.items())
+    FIG[0] = 0
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>ETL Report</title>
 <style>
-@page {{ size: A4; margin: 9mm 10mm; }}
+/* Same look as the Phase 1 proposal: Times, black on white, centred title block, ruled grid tables */
+@page {{ size: A4; margin: 10mm 13mm; }}
 * {{ box-sizing: border-box; }}
-body {{ font-family: Arial, Helvetica, sans-serif; font-size: 7.3pt; color: #1a1a1a; margin: 0; line-height: 1.25; }}
-h1 {{ font-size: 14pt; margin: 0 0 1mm; color: #1F3864; }}
-h2 {{ font-size: 9.5pt; margin: 2mm 0 1mm; color: #1F3864; border-bottom: 1px solid #1F3864; padding-bottom: .4mm; }}
-.sub {{ color: #555; margin: 0 0 1.2mm; font-size: 7.6pt; }}
+body {{ font-family: "Times New Roman", Times, serif; font-size: 8.0pt; color: #000; margin: 0; line-height: 1.18; }}
+p {{ text-align: justify; }}
+.head {{ text-align: center; margin: 0; }}
+.head p {{ text-align: center; margin: 0; }}
+.head .l1 {{ font-size: 10pt; }}
+.head h1 {{ font-size: 14pt; font-weight: bold; margin: 1mm 0 .8mm; }}
+.head .l3 {{ font-size: 9.5pt; }}
+hr {{ border: 0; border-top: .8pt solid #000; margin: 1.6mm 0 1mm; }}
+h2 {{ font-size: 10.5pt; font-weight: bold; margin: 1.8mm 0 .8mm; }}
 table {{ width: 100%; border-collapse: collapse; }}
-th {{ background: #1F3864; color: #fff; text-align: left; padding: .8mm 1.3mm; font-size: 7.1pt; }}
-td {{ border-bottom: 1px solid #d0d7e2; padding: .45mm 1.3mm; vertical-align: top; }}
-tr:nth-child(even) td {{ background: #f4f7fb; }}
+th, td {{ border: .5pt solid #000; padding: .3mm 1.2mm; vertical-align: top; text-align: left; }}
+th {{ font-weight: bold; font-size: 7.6pt; }}
+td {{ font-size: 7.4pt; }}
 td.n {{ text-align: right; white-space: nowrap; }}
-td.c {{ text-align: center; font-weight: bold; }} td.ok {{ color: #2e7d32; }} td.ko {{ color: #c62828; }}
-code {{ font-family: Consolas, "Courier New", monospace; font-size: 6.9pt; }}
-.grid2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; }}
-.grid3 {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }}
-figure {{ margin: 0; text-align: center; }}
-figure img {{ max-width: 100%; border: 1px solid #c8d1de; }}
-figcaption {{ font-size: 6.7pt; color: #555; margin-top: .5mm; }}
-.ph {{ border: 1.2px dashed #8497B0; color: #8497B0; display: flex; flex-direction: column; justify-content: center;
-       align-items: center; font-size: 7pt; background: #fafbfd; }}
-.ph code {{ overflow-wrap: anywhere; padding: 0 2mm; }} .ph span {{ font-size: 6.5pt; }}
-ul, ol {{ margin: .4mm 0; padding-left: 4mm; }} li {{ margin-bottom: .2mm; }}
+td.c {{ text-align: center; }} td.ko {{ font-weight: bold; }}
+code {{ font-family: "Courier New", Courier, monospace; font-size: 7.4pt; }}
+.grid2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 5mm; align-items: end; }}
+figure {{ margin: 0; text-align: center; break-inside: avoid; }}
+figure img {{ max-width: 100%; border: .5pt solid #000; }}
+figcaption {{ font-size: 7.8pt; font-style: italic; margin-top: .4mm; }}
+.ph {{ border: 1pt dashed #000; display: flex; flex-direction: column; justify-content: center;
+       align-items: center; font-size: 8pt; }}
+.ph code {{ overflow-wrap: anywhere; padding: 0 2mm; }} .ph span {{ font-size: 7.5pt; }}
+ul, ol {{ margin: .4mm 0; padding-left: 5mm; }} li {{ margin-bottom: .2mm; }}
 .page2 {{ break-before: page; }}
-.pk td:first-child {{ font-weight: bold; white-space: nowrap; color: #1F3864; }}
-.flow {{ font-family: Consolas, "Courier New", monospace; font-size: 7pt; background: #f4f7fb; padding: 1mm 2mm;
-         border-left: 2px solid #1F3864; margin: 1mm 0; }}
+.pk td:first-child {{ font-weight: bold; white-space: nowrap; }}
+.flow {{ font-family: "Courier New", Courier, monospace; font-size: 7.6pt; border: .5pt solid #000; padding: .8mm 2mm;
+         margin: 1mm 0; text-align: center; }}
 </style></head><body>
 
-<h1>ETL Report &mdash; Olist E-Commerce Data Warehouse</h1>
-<p class="sub">Phase 2 &middot; SSIS solution <code>etl/OlistETL.sln</code> (4 packages) loading the star schema of SQL Server database
-<code>OlistDW</code>: <b>FactOrderItems</b> (one row per order item) and 7 dimensions &mdash; Date, Geography, Customer, Seller,
-Product, Order Status, Payment Type &mdash; from the 9 Olist CSV files. Group: Tasnim Skhiri, Mouhanned Sghaier, Moemen Azzi,
-Haythem Ftirich &middot; Supervisor: Dr. Sabrine Benzarti.</p>
+<div class="head">
+<p class="l1">Data Warehouse &amp; BI Project</p>
+<p class="l1">Phase 2: Data Warehouse Design and ETL</p>
+<h1>ETL Report &ndash; Olist Marketplace Data Warehouse</h1>
+<p class="l3">Group members: {MEMBERS}</p>
+<p class="l3">Supervisor: Dr. Sabrine Benzarti &nbsp; | &nbsp; Academic year 2026-2027</p>
+</div>
+<hr>
+<p style="margin:0 0 1mm">This report describes the SSIS solution <code>etl/OlistETL.sln</code> (4 packages) that loads the star schema of
+the SQL Server database <code>OlistDW</code>: the fact table <b>FactOrderItems</b> (one row per order item) and 7 dimensions (Date,
+Geography, Customer, Seller, Product, Order Status, Payment Type), from the 9 Olist CSV files.</p>
 
-<h2>1. Architecture and control flow</h2>
+<h2>1. Architecture and Control Flow</h2>
 <table class="pk">
 <tr><th>Package</th><th>Control flow</th></tr>
 <tr><td>00_Master</td><td>Execute Package 01 &rarr; 02 &rarr; 03, then <code>etl.usp_CheckReconciliation</code>: the run fails if a table does not reconcile</td></tr>
@@ -178,24 +196,25 @@ Conditional Split &rarr; Valid: dw table &nbsp;|&nbsp; Rejected: etl.RejectedRow
 ranking) is done by the source views. <b>Re-runnable:</b> each package truncates what it loads, identities restart at 1, so a second
 run gives the same rows and keys. <b>Errors:</b> a row that breaks a rule is written to <code>etl.RejectedRows</code> with its key and
 reason and never stops the load. <b>Reconciliation</b> is computed in SQL: source rows = loaded + rejected, for every table.</p>
-<div class="grid3">{"".join(shot(n, c, 30) for n, c in shots[:3])}</div>
+<div class="grid2" style="margin-top:1mm">{"".join(shot(n, c, 40) for n, c in shots[:2])}</div>
 
-<h2>2. Cleaning and transformation rules</h2>
+<h2>2. Cleaning and Transformation Rules</h2>
 <table>
 <tr><th style="width:27%">Issue found in profiling</th><th style="width:47%">Rule applied</th><th style="width:14%">Where</th><th style="width:12%">Rows</th></tr>
 {rules}
 </table>
 
 <div class="page2">
-<h2>3. Data flows</h2>
-<div class="grid2">{"".join(shot(n, c, 62) for n, c in shots[3:5])}</div>
+<h2>3. Data Flows</h2>
+<div class="grid2">{"".join(shot(n, c, 46) for n, c in shots[2:4])}</div>
+<div style="margin-top:1.5mm">{shot(*shots[4], 50)}</div>
 <p style="margin:1mm 0">Transformations used: OLE DB source, <b>Data Conversion</b> (text to numbers, dates and 32-character keys),
 <b>Lookup</b> (full cache: state name and region, English category, the 7 surrogate keys of the fact including customer and seller
 geography), <b>Derived Column</b> (date key yyyymmdd and labels, status groups, weight class, -1 keys, date keys, delivery and delay
 days, on-time flag, step durations, DQ flags, reject reason), <b>Conditional Split</b> (valid / rejected), OLE DB destination
 (fast load, TABLOCK, CHECK_CONSTRAINTS).</p>
 
-<h2>4. Row-count reconciliation</h2>
+<h2>4. Row-Count Reconciliation</h2>
 <p style="margin:0 0 1mm">{status} Check = OK when <i>source rows = loaded rows + rejected rows</i>. Staging sources are the CSV
 files; dimension and fact sources are the views read by SSIS. Dimension counts exclude the -1 Unknown member.</p>
 <table>
@@ -208,7 +227,7 @@ files; dimension and fact sources are the views read by SSIS. Dimension counts e
 without items = 113,425 rows, and the payments allocated to the items add up to the paid total (16,008,872.12 BRL). Every item finds its
 customer, product, seller and both places. Control totals: revenue of delivered orders 13,221,498.11 BRL, 99,441 orders, on-time rate
 93.23%, average delivery 12.50 days &mdash; identical to the profiling of the raw files.</p>
-<div class="grid2" style="margin-top:1.5mm">{shot(*shots[5], 38)}
+<div class="grid2" style="margin-top:1.5mm">{shot(*shots[5], 30)}
 <div><p style="margin:0 0 .5mm"><b>How to reproduce</b></p><ol>
 <li>Copy the 9 CSV files to <code>C:\\Users\\Public\\olist_data\\</code>.</li>
 <li>SSMS: run <code>dw_design/01</code>, <code>02</code>, <code>04</code>, <code>05</code>.</li>

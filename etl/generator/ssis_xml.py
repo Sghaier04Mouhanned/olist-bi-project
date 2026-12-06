@@ -358,7 +358,7 @@ class DataFlow:
             lin = f"{o}.Columns[{outname}]"
             ocs.append(
                 f'<outputColumn refId="{e(lin)}" {col.attrs()} errorOrTruncationOperation="Copy Column" '
-                f'errorRowDisposition="FailComponent" lineageId="{e(lin)}" name="{e(outname)}" '
+                f'lineageId="{e(lin)}" name="{e(outname)}" '
                 f'truncationRowDisposition="FailComponent"><properties>'
                 f'<property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." '
                 f'name="CopyFromReferenceColumn">{e(refname)}</property></properties></outputColumn>')
@@ -394,9 +394,11 @@ class DataFlow:
             f'<property dataType="System.Boolean" description="Indicates whether duplicate keys in the reference data are treated as errors." '
             f'name="TreatDuplicateKeysAsError">false</property></properties>'
             f'{self._conn(c, cm)}<inputs>'
-            f'<input refId="{e(i)}" errorOrTruncationOperation="Lookup" errorRowDisposition="{in_disp}" name="Lookup Input">'
+            # SSIS 2025 validates the no-match disposition on the Match Output, not on the Lookup Input
+            f'<input refId="{e(i)}" name="Lookup Input">'
             f'<inputColumns>{incols}</inputColumns><externalMetadataColumns /></input></inputs><outputs>'
             f'<output refId="{e(o)}" description="Output for rows that match entries in the reference dataset." exclusionGroup="1" '
+            f'errorOrTruncationOperation="Lookup" errorRowDisposition="{in_disp}" '
             f'name="Lookup Match Output" synchronousInputId="{e(i)}"><outputColumns>{"".join(ocs)}</outputColumns>'
             f'<externalMetadataColumns /></output>'
             f'<output refId="{e(nm)}" description="Output for rows that do not match entries in the reference dataset." '
@@ -576,13 +578,13 @@ class Package:
 
     # ---------------------------------------------------------------------
     def _connections(self):
-        oledb_expr = ('"Data Source=" + @[User::ServerName] + ";Initial Catalog=OlistDW;Provider=SQLOLEDB.1;'
-                      'Integrated Security=SSPI;Application Name=OlistETL;Auto Translate=False;"')
+        oledb_expr = ('"Data Source=" + @[User::ServerName] + ";Initial Catalog=OlistDW;Provider=MSOLEDBSQL19;'
+                      'Integrated Security=SSPI;Trust Server Certificate=True;Application Name=OlistETL;Auto Translate=False;"')
         out = [f'<DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[OlistDW]" DTS:CreationName="OLEDB" '
                f'DTS:DTSID="{self.cm_ids["OlistDW"]}" DTS:ObjectName="OlistDW">'
                f'<DTS:PropertyExpression DTS:Name="ConnectionString">{e(oledb_expr)}</DTS:PropertyExpression>'
                f'<DTS:ObjectData><DTS:ConnectionManager DTS:ConnectionString="Data Source=localhost;Initial Catalog=OlistDW;'
-               f'Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=OlistETL;Auto Translate=False;" />'
+               f'Provider=MSOLEDBSQL19;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=OlistETL;Auto Translate=False;" />'
                f'</DTS:ObjectData></DTS:ConnectionManager>']
         for name, fname, cols, crlf, check in self.flat_files:
             row = "_x000D__x000A_" if crlf else "_x000A_"

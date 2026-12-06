@@ -163,13 +163,14 @@ def warehouse_sql():
     body.append("    -- 2. empty the fact and the dimensions (TRUNCATE also restarts every IDENTITY at 1)")
     body.append("    TRUNCATE TABLE dw.FactOrderItems;")
     body += [f"    TRUNCATE TABLE {t.name};" for t in dims]
-    body.append("    -- 3. Unknown members (key -1), used when a lookup finds no match")
+    body.append("    -- 3. Unknown members (key -1), used when a lookup finds no match.")
+    body.append("    --    The explicit -1 does not move the IDENTITY, so the first real key is 1.")
+    body.append("    --    (No DBCC CHECKIDENT RESEED: after TRUNCATE, RESEED 0 makes the first real key 0.)")
     for t in dims[1:]:
         cols = ", ".join(f"[{c[0]}]" for c in t.columns)
         body += [f"    SET IDENTITY_INSERT {t.name} ON;",
                  f"    INSERT {t.name} ({cols})\n    VALUES (-1, {M.UNKNOWN_MEMBERS[t.name]});",
-                 f"    SET IDENTITY_INSERT {t.name} OFF;",
-                 f"    DBCC CHECKIDENT ('{t.name}', RESEED, 0) WITH NO_INFOMSGS;   -- next key = 1"]
+                 f"    SET IDENTITY_INSERT {t.name} OFF;"]
     body.append("    -- 4. re-create the foreign keys (the fact is empty, so this is instant)")
     body += [f"    ALTER TABLE dw.FactOrderItems ADD CONSTRAINT {n} FOREIGN KEY ([{c}]) REFERENCES {r}([{k}]);"
              for n, c, r, k in fks]

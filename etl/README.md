@@ -90,6 +90,6 @@ If boxes overlap: *Format → Auto Layout → Diagram*, then save.
 | The project does not open | *File → New → Integration Services Project*, right-click *SSIS Packages* → *Add Existing Package*, add the 4 `.dtsx` of `etl/OlistETL/` |
 | `Cannot bulk load ... Access is denied` / file not found | The CSV files must be in a folder SQL Server can read (`C:\Users\Public\olist_data\`), with their original names |
 | `Incorrect syntax near 'FORMAT'` | BULK INSERT `FORMAT = 'CSV'` needs SQL Server 2017 or later |
-| Connection fails | Variable `ServerName` (default `localhost`) in each package: e.g. `localhost\SQLEXPRESS`. Provider `SQLOLEDB.1` (built into Windows) |
+| Connection fails | Variable `ServerName` (default `localhost`) in each package: e.g. `localhost\SQLEXPRESS`. Provider `MSOLEDBSQL19` (Microsoft OLE DB Driver 19 for SQL Server, installed with SSMS 19+ / SQL Server 2022+; free download if missing). The legacy `SQLOLEDB.1` cannot connect to SQL Server 2022/2025 |
 | `VS_NEEDSNEWMETADATA` on a component | A table or view changed after generation: double-click the component, *OK*, save |
 | Change a package | Edit it in Visual Studio, or change `generator/build_packages.py` and run `build_packages.py`, `validate_packages.py`, `simulate_etl.py` (regenerating overwrites manual edits) |
