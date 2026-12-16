@@ -1,0 +1,466 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/PageMode /UseNone
+/Pages 2 0 R
+/Type /Catalog
+>>
+endobj
+2 0 obj
+<<
+/Count 3
+/Kids [ 3 0 R 9 0 R 11 0 R ]
+/Type /Pages
+>>
+endobj
+3 0 obj
+<<
+/Contents 4 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 5 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+>>
+endobj
+4 0 obj
+<<
+/Length 7818
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 62.69291 770.8661 cm
+q
+BT 1 0 0 1 0 3 Tm 168.9614 0 Td 14 TL /F2 11 Tf 0 0 0 rg (Data Warehouse & BI Project) Tj T* -168.9614 0 Td ET
+Q
+Q
+q
+1 0 0 1 62.69291 754.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 11 Tf 14 TL 173.8399 0 Td (Phase 1: Use Case Proposal) Tj T* -173.8399 0 Td ET
+Q
+Q
+q
+1 0 0 1 62.69291 748.8661 cm
+Q
+q
+1 0 0 1 62.69291 727.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F3 17 Tf 21 TL 23.19288 0 Td (Olist Marketplace Performance and Customer Experience) Tj T* -23.19288 0 Td ET
+Q
+Q
+q
+1 0 0 1 62.69291 721.8661 cm
+Q
+q
+1 0 0 1 62.69291 707.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F2 10.5 Tf 14 TL 53.54688 0 Td (Group members: Tasnim Skhiri, Mouhanned Sghaier, Moemen Azzi, Haythem Ftirich) Tj T* -53.54688 0 Td ET
+Q
+Q
+q
+1 0 0 1 62.69291 693.8661 cm
+q
+BT 1 0 0 1 0 3.5 Tm 101.5056 0 Td 14 TL /F2 10.5 Tf 0 0 0 rg (Supervisor: Dr. Sabrine Benzarti  ) Tj ( ) Tj (|) Tj ( ) Tj (  Academic year 2026-2027) Tj T* -101.5056 0 Td ET
+Q
+Q
+q
+1 0 0 1 62.69291 689.8661 cm
+Q
+q
+1 0 0 1 62.69291 688.0661 cm
+q
+.8 w
+1 J
+0 0 0 RG
+n 0 0 m 469.8898 0 l S
+Q
+Q
+q
+1 0 0 1 62.69291 661.0661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F3 12.5 Tf 15 TL (1. Industry, Organization and Business Problem) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 559.0661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 85 Tm /F2 11 Tf 16 TL .109516 Tw (Our use case belongs to the e-commerce industry in the Brazilian market, and the organization we study is) Tj T* 0 Tw .51511 Tw (Olist, a Brazilian company that helps small and medium merchants sell their products on the large online) Tj T* 0 Tw 1.031423 Tw (marketplaces. A merchant signs a single contract with Olist and lists its products, and when a customer) Tj T* 0 Tw 1.423298 Tw (places an order the merchant ships it directly to the customer using Olist's logistics partners. Once the) Tj T* 0 Tw -0.04568 Tw (order is delivered, the customer receives a satisfaction survey where he can give a review score and write a) Tj T* 0 Tw (comment about the experience.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 423.0661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 117 Tm /F2 11 Tf 16 TL -0.017308 Tw (The main business problem is that Olist relies on a large number of independent sellers and cannot directly) Tj T* 0 Tw .239098 Tw (control the quality of their service, so late deliveries, high freight costs or weak sellers can quickly lead to) Tj T* 0 Tw .289398 Tw (bad reviews and to customers who never come back. At the moment the information is spread across nine) Tj T* 0 Tw -0.031624 Tw (separate files, which makes it difficult for the management to get a clear and complete view of the activity.) Tj T* 0 Tw .128672 Tw (For this reason we want to build a BI solution that helps to follow the sales performance by product, seller) Tj T* 0 Tw .105051 Tw (and region, to measure the delivery performance compared with the promised date, and to understand how) Tj T* 0 Tw .343923 Tw (delivery time and price influence customer satisfaction, so that Olist can identify its weak sellers, its slow) Tj T* 0 Tw (regions and its underperforming categories and take action.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 396.0661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F3 12.5 Tf 15 TL (2. Data Source) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 278.0661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 101 Tm /F2 11 Tf 16 TL .03111 Tw (For this project we use the public dataset called "Brazilian E-Commerce Public Dataset by Olist", which is) Tj T* 0 Tw 1.609095 Tw (available on Kaggle \(kaggle.com/datasets/olistbr/brazilian-ecommerce\) and contains about 100,000 real) Tj T* 0 Tw 2.120251 Tw (orders made on the marketplace between September 2016 and October 2018. Most of the activity is) Tj T* 0 Tw 1.151927 Tw (concentrated between 2017 and August 2018, while the first and the last months of the period are very) Tj T* 0 Tw .522986 Tw (sparse, and all the customer and seller identifiers are anonymized. The dataset is provided as 9 CSV files) Tj T* 0 Tw 1.898514 Tw (with a total size of around 120 MB once unzipped, and the row counts given in the table below are) Tj T* 0 Tw (approximate.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48.18898 58.56614 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 196 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F3 9.5 Tf 12 TL (File) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.7323 196 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F3 9.5 Tf 12 TL (Content) Tj T* ET
+Q
+Q
+q
+1 0 0 1 434.8661 196 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F3 9.5 Tf 12 TL (Rows) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 176.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (olist_orders_dataset) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.7323 164.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 14.5 Tm /F2 9.5 Tf 12 TL -0.013018 Tw (Order status and timestamps \(purchase, approval, carrier pickup, delivery,) Tj T* 0 Tw (estimated delivery\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 434.8661 176.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (~99,000) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 145 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (olist_order_items_dataset) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.7323 145 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (One row per item of an order: product, seller, price, freight value) Tj T* ET
+Q
+Q
+q
+1 0 0 1 434.8661 145 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (~112,000) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 125.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (olist_order_payments_dataset) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.7323 113.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 14.5 Tm /F2 9.5 Tf 12 TL (Payment type, installments and payment value \(an order can have several) Tj T* (payments\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 434.8661 125.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (~104,000) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 94 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (olist_order_reviews_dataset) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.7323 94 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (Review score from 1 to 5, title, comment, creation and answer dates) Tj T* ET
+Q
+Q
+q
+1 0 0 1 434.8661 94 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (~99,000) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 74.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (olist_customers_dataset) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.7323 74.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (Customer identifiers, zip code prefix, city and state) Tj T* ET
+Q
+Q
+q
+1 0 0 1 434.8661 74.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (~99,000) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 55 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (olist_products_dataset) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.7323 43 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 14.5 Tm /F2 9.5 Tf 12 TL (Product category \(in Portuguese\), weight and dimensions, number of) Tj T* (photos) Tj T* ET
+Q
+Q
+q
+1 0 0 1 434.8661 55 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (~33,000) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 23.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (olist_sellers_dataset) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.7323 23.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (Seller identifier, zip code prefix, city and state) Tj T* ET
+Q
+Q
+q
+1 0 0 1 434.8661 23.5 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (~3,100) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 4 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (olist_geolocation_dataset) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.7323 4 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (Zip code prefix with latitude and longitude) Tj T* ET
+Q
+Q
+q
+1 0 0 1 434.8661 4 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (~1,000,000) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0 0 0 RG
+.5 w
+n 0 211.5 m 498.8976 211.5 l S
+n 0 0 m 0 211.5 l S
+n 498.8976 0 m 498.8976 211.5 l S
+n 0 0 m 498.8976 0 l S
+n 0 192 m 498.8976 192 l S
+n 0 160.5 m 498.8976 160.5 l S
+n 0 141 m 498.8976 141 l S
+n 0 109.5 m 498.8976 109.5 l S
+n 0 90 m 498.8976 90 l S
+n 0 70.5 m 498.8976 70.5 l S
+n 0 39 m 498.8976 39 l S
+n 0 19.5 m 498.8976 19.5 l S
+n 141.7323 0 m 141.7323 211.5 l S
+n 430.8661 0 m 430.8661 211.5 l S
+1 w
+n 0 192 m 498.8976 192 l S
+Q
+Q
+Q
+ 
+
+endstream
+endobj
+5 0 obj
+<<
+/F1 6 0 R
+/F2 7 0 R
+/F3 8 0 R
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+9 0 obj
+<<
+/Contents 10 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 5 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+>>
+endobj
+10 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 2629
+>>
+stream
+Gatm=>BAQ/'n5n\^eA+*N`P79,5&=lUe.$Cc8LO0kt>VD0F:=T8O<f:<g6tKmf4V%aeC&]*fk/8"O?snk8_9M*e&M62_>kn4(j'?i%mT*o*+`\EQ%"SZhO'\5B$I3AX&/P,afr0%`<9ASbguof:IDmQT$K"cVb%?mq:Ti4F+Z_mj&5/H<u+oaCb(L-$/rLk2Hi>5HsrjM<5WPm-+;nA/p@jGWkkHW\gG,K,gU>EXH0uiN([3_rU?/Jgd/::^mo5Y-lF;e9k'&&PJt0hb.:3mmcoSb.3Y7j`k"$2kE7I8?kMo4tCL8AM#CJN+28!AM1"uCB\/mcj@Zq]3`TAp5b=7(OdGE8mag>@)M-(`93!'$5UmLEAEHMoTZ[Dq]b[;VJn'>ml^K$IH/',2E%V.'C*=%qQG5k]_seGT`E.,plXIP[Th3Dn(<A$':TGrp:4DTmIC#UqRX(=]`.nJJ_q;`:s:QtDOh!lkq&4t/.RgQ.#opI,gcUToYNg$>OVI'FoIVq+,mlY8>,$k_f"Wf=g:TL3Ye_1,-.(H4D/@\GU^f^j(65H=tGmj-o4J=0CW*uBb7B<KJbmLrY4#k%k4\2TN?^sJ34QNnYZkH4Q8?o@P8'/o1UbP63BI);KGuAQ<R3fL8[9a=UHia9*''ZA7,$Jr)rVrROqGGqj;B@)3cS8@;DPQ+uNm(NgH`d5t:*e.?`@p7_&LJl>e%@jITYB$13CXKrcb>JMk7&#rWt+RE4KR5^J$OW(+!r+]ngnc+[*CP$$t7bW^58N.Q#sfUrde"hRf16W.JE<3B,3D)*>/!OL?B"Y[^(?K[Jr0F_u3n:ob!!AW5&\V<4U+b-_U1r'd1clSKT$2ec[9]ID(,&FVC5]J,D[e%RpDlYVi<&1%VOsFb+m@1$f,X^'D8[2tl84'al1c@AP*_`L%FCr(]Wdk8saQfu?IpFV4^^N[?XU;MS:)JsB`!.""l_84(2<J@[]7+Ag0F>TAZ(-O!8iLAFH/;"&#]R_+AJ!sJ;)';E+I)ln<Zq1q;6XXC&5Fjd&-+2]Ergd'7sZ<s;GgG)c+CS`G9c8UIUI\/*!]1F<e`8ETHWnrIHQK>ibl\TV&nrFcd=TQ?db*-Z#qB@)+s'>6tul<L8kRpO;`s@g\(c[e`$VePN*3@j2!d__ja5F(2nLVg^fio1U6$gK_Ym!$oH/\(Kc_D*A27l[ceZRCjXrhJ6?L!hubgY)Jn/:>q7,2rSfp;DV<m]s/rjT]HE+NAKVdU<g:"2!O5NA(W\5e7kBA+OT=)Q]FoL-5ALWr>5[)(dg@q5<&C'R.M_`FC)%`=lCSVL;nrG9h\K#1]!rQFJ?m:'nYC3$V#ll9!ruffD@>OLC.+_p%AE/iE;f0`Z\>^u2!'KbhH#502Whr0&/VU>Xsdr>jue'&+108ep=JnbNoFK2>jUWm^s<W;2&P-NN,5TE62+9A6;pL=]iK016oU\8Ej_U]-9bbql,bHS'qJ1eXl_iZ/l@CT,,S3EQr!SGWDk8od!226>bOgc$G&o+kgH?XF1M#XF(6#eZ=trXWXWq&m#!T<dZkpPX6SJ>02^2J"Z<2j&I4J7^21q@"3gLZ-W<j%qPt>aZ0$Mie]![BZ\r,'V8>f(mNm;jPOK=6-Q^hMbuY7_XEGWD&5G._Tq]+P_UUEA"GJGo<-e?^D?F)2!oY$nE!n]N])Z9V."2?-PD^I9"XE!lcF(2LV76F=gaXc(bj\+hi3q$$WSna$V%MTr7Mn:7VRUK!f'%_"]t$Q*?s*/]@sW;*?(4YAd&O-_he<MtHIe-oF@Pb:T$n0#F`i=;pN#4=na*r@EkZb&@iJsX;RD43.D&`VT=4]/)[;s%%I=H:$^0+<m!/+hD*gObg<.+U!Yl5/5Q.@se]i#3f%4*&:pUBmD@YF4r-X>^e(7FZGh:tp7k;^f)ObiZ"1+o;)3EApJ)W6Hp\B_85CjiAMa#X^5kJe[)$?j^:$-l;7JbY!6?Q@+i?\Q?7`,&#)NUG^7m!V]X`T1$(g^cb[(NRKnp.6874/R<RKd)mTBH.pdmu<-^Hn%/6JFj:Qkja\7RJ!GM"><F8(4fg_t_m+bBW#:6$MfB*7Ru*_W;blCZ\_S(T)Eq`?Cf2H799=&>pcWa=*"@FqU\:)$)C>Z"#V]inS%eWo3_nJ)VP;ll^HR5<6^N`p>7UF.ru)ERUJR1j'Wp-8G1&[)B8%nqUj7p!UFG=2aLR$drsE<YXZ?1oRt1H!-#@J+/,sT3!#l#K'JQG@!I-`ZZm]jH0,[H26O4_re]BMA/b)dl@']CFT;Wq:"h)Ee#="e@h%=#=NR&o0N4P+n=l*9E.5Q*'W<l,P90qoP3>L.[@P43-!)jna40O3VTdgmK85N9m^ag%DFm!47Ct*q:sL(Pm1raF1*&ioXJ\6?)9XOrMp*Hqt9^Tm_>4e8$+\&)A\Dgf$XC<'cm4`ZO?<``:_QdpE.6I\@@^m+5L)C^JFa'$]HSRr<%aQQ?8prC:)i7bO]"Ok<n3#QLBXYq,"Tl:9FnVk.l'jpgZ`MWBF\TY2h"ibV?^>h-\.Xrq21thS68ZI<GHGlIhaR[o)>Vac9Y*"[Nf>7'h7(EUs:iKo*KqC*.a068*FUV$5[BImGo2I^':7LMhZmlB]b%:pHMi!>>\7N;~>
+endstream
+endobj
+11 0 obj
+<<
+/Contents 12 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 5 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+>>
+endobj
+12 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 2055
+>>
+stream
+GatU5D/\/e&H88.EPPDdfj$tqX7]mCOsVW`F__W%_[74t(n%YY8YR\3EW,?MUb)A=Z)k29*1/kZ*qJ_Bms$0eiu_.uiuHul"rF`OL]atr+J.]2liZ%ecG#m4bt)b^Oi\l;J/<Nt)[$<,U"EE*C3eBEYa#FUqt]/<rqCJi?AN+e0[!=M$^(A@Bc6kk%^RfBqcW32^q[!H-a81V,b_L.hs^#o.OU6pW=>=H^ZAJPAFq:#CPN[SLbZ]C+r//+H]^1*!qYNgkBm:`1i(`@%.n8t>JnrP#O:+G?8Yc4q8+VmAFQj-YR:Bph8Imj`c*^dBEjOaKbY&L$i%'MT+I>R[gT,>:r!qFlLDal%Kp[aH9CagoM5X=ar'UTdNYh2Xj^_co+?E10+@?"UFA/HSio=,,E(_&D:':f("Y1p?K\]=3(`XUcAM"<*iTuC)oGre`hM-rc&>[r-?R9e]M%VmbV=d#1Oq?[7`C(rOc7D-`K2UEh:So-<pV-oNBRlJP#Wsf1;DaJht0j&3/6V6+$^lWjWBDiZSZ<6c*A%eS2C_NN,>%*a7_iN7170P^^Fl@-h]*./J88h(28fP=D03<Y_E"dhTfi#$tYg2H%p:^=S\f)JKj8:L^.J]8t%M#GAs!-VQ.8TUa[MpFIFsL$AYm"5$E&qM@jd#CoTIg2,in6o;AQq\r(:7mKnIc(JM5DZ&Gksk.0].5rJkaODEeT4r>g=>_EoCb#U3UnK\Vf`"1lO,q9)o:YcDhotE.+!Q!ai9tY%f0nO$unfCKQA\tH2%X>ZAmAU$+!!X:?^9&6T>0,?Ync=bpD8T&Maed=U2fL7Sa0;f4:'Jfq5c6?S^p$PtL'.e2N=Q:*VQ/B$_6J?>"$$sIO(s_NP9HCm:kXUJ["qkN8P0]s1EeW2DF$!CTZ$u$K"fSggLU=6@CUj2/DE#RU'>3Ak11S?'4^-nf[7a'0J^93NZ1En`)-+O.iB)kY,MTNOY"Cp&VPn?fYH"@8jrfAcKmD=4r*>6m0e7TlNm[(@;(Ar`%]]rk*CH</%j4c(6[.ZE)0F8:;:H!=*u;,m?7;/1]Q6oiG"IB,L86U8CAF-N)l<TG't71L$G/"_o;=94-U4dN3W$\E5l#S4g.e8$$L4oC;q-(8-3P%HAYQh`Z'q>Ij(i*J9.5-]etSom)49=5#hb>ji\`\[0Co?W(PcfoGAKUbUbFn^6iVPK1k]K(@iDn^2+KI^-BM\X0VlB].0',i*dIp6t*=aaC)$d:..ol+8"9e:WhB44h2U4W\3+AmuH&cYkJ=p_%L(BiAeCg01Y6g/h1j3=&kSsFE;YbCV*k\>`R4V]eQ,9Q+,;2Y'FD,5MA&.gS)U3A5A$+:.1gaIqIH/`F68(`24=GiPA4<TuBd2-cBUEMS/nEWnds`G?9I":>h:&^?A_R"88lZ[LUd;[s),_Q#"Rt]5H8`G?21s?-p^8L=&Ndno/R#!aK(XKcXR9YQ)E1b)pa2'p.LEo@nS`"nrld$Hus4bHg+a:6(oa%I#q$8P!<SmZ\BZ!!<Pk=LK=Hpe7*X?o1MU/VV'!<\33(bqNeIPkbWt=e.2,Wb;hUC4WXmNY@^W8.1eKI"3ZHn6nLuP:R&$`VsKg$YTq;0uZ4PfCWkck?+l'&2I,0[l@>M*U`D?=6&t2$"AKg]O69#!0m$Z$2(Z%00P`^a1Mt>;FA`Ch,O1=X.))2$WQT1nbuI,I"6&qBKK:(n'mWRoiMtWC&;2PZpb0q70X.fKJlDf(B:*p"BWEIOliaD1&BC=/^%([Z=$!QL51La!Y)I@O6Bp6'8?DjDBg%ZV"OY5XHVWugfJmNT`+!tAQ"A);_58^:=,A[/U=0>ZiP+SmhoJ5ZqT%1PHO!X!AI`E9Pm'5G(0OTmunN:.]@#q$`*B4O:g=BSshJLXZNH0];bFD`SOWi;(.3c2#`gofu@"nqrOj3\0qU3>u<Q@FHI?^!s?&^LpU(gO=QRE.TZ+4aPUVel(n%cpR\S8nQ0r%C9B5i`pjd^QK[Z:DSEBcOa2j9"lpBR=Q6p3aMDZ39"<a"BGC)0MNq<i91q.r3]LVgp)h3+$G$~>
+endstream
+endobj
+13 0 obj
+<<
+/Author (Tasnim Skhiri\054 Mouhanned Sghaier\054 Moemen Azzi\054 Haythem Ftirich)
+/CreationDate (D\07220261203194938\05300\04700\047)
+/Creator (\050unspecified\051)
+/Keywords ()
+/ModDate (D\07220261203194938\05300\04700\047)
+/Producer (ReportLab PDF Library \055 \050opensource\051)
+/Subject (\050unspecified\051)
+/Title (Use Case Proposal \055 Olist BI)
+/Trapped (\057False)
+>>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000155 00000 n 
+0000000354 00000 n 
+0000008224 00000 n 
+0000008275 00000 n 
+0000008382 00000 n 
+0000008491 00000 n 
+0000008599 00000 n 
+0000008799 00000 n 
+0000011521 00000 n 
+0000011722 00000 n 
+0000013870 00000 n 
+trailer
+<<
+/Size 14
+/Root 1 0 R
+/Info 13 0 R
+/ID [ <dc5c61d3bd06c3d7b855a5057f8a97f5> <dc5c61d3bd06c3d7b855a5057f8a97f5> ]
+>>
+startxref
+14268
+%%EOF
