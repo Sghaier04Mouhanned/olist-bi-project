@@ -2,8 +2,7 @@
    03_profiling.sql
    Data profiling of the raw data, run in SSMS on the staging tables
    after loading them: EXEC etl.usp_LoadStaging; (or SSIS package 01_Load_Staging.dtsx).
-   Read-only (SELECT only). Results are written up in data_profiling.md
-   (also produced from the CSV files by profile_data.py).
+   Read-only (SELECT only). Results are written up in data_profiling.md.
    ============================================================ */
 USE OlistDW;
 SET NOCOUNT ON;
