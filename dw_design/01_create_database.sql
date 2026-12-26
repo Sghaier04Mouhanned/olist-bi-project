@@ -2,7 +2,7 @@
    01_create_database.sql
    Creates the OlistDW database and its three schemas:
      stg  staging area: raw copy of the 9 CSV files (text), reference and work tables
-     dw   star schema used by Power BI (FactOrderItems + 6 dimensions)
+     dw   star schema used by Power BI (FactOrderItems + 7 dimensions)
      etl  ETL logs (row counts, rejected rows), source views and procedures
    Safe to re-run. Run in SSMS (Windows authentication).
    Script order: 01 -> 02 -> 04 -> 05, then SSIS 00_Master.dtsx, then 03 (profiling, optional).
